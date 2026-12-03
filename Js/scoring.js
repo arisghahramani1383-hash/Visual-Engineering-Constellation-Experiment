@@ -1,10 +1,4 @@
 
-/* ==========================================
-   GROUP B — SCORING SYSTEM
-========================================== */
-
-
-/* Normalize connections */
 
 function connectionKey(connection) {
 
