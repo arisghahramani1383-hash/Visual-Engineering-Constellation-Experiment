@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+
+    <rect width="192" height="192" rx="38" fill="#19212f" />
+
+    <g stroke="#d4ba83" stroke-width="2" fill="none">
+
+        <path d="M45 62 L89 45 L143 72
+                 L116 113 L137 151 L70 143
+                 L77 102 L45 62
+                 M77 102 L116 113
+                 M89 45 L77 102" />
+    </g>
+
+    <g fill="#f5dfaa">
+        <circle cx="45" cy="62" r="4" />
+        <circle cx="89" cy="45" r="4" />
+        <circle cx="143" cy="72" r="4" />
+        <circle cx="116" cy="113" r="4" />
+        <circle cx="137" cy="151" r="4" />
+        <circle cx="70" cy="143" r="4" />
+        <circle cx="77" cy="102" r="4" />
+    </g>
+</svg>

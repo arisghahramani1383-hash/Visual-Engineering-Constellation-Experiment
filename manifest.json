@@ -1,0 +1,20 @@
+{
+    "id": "./",
+    "name": "Constellation Experiment",
+    "short_name": "Constellations",
+    "description": "Group B Visual Information Engineering Experiment",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#19212f",
+    "theme_color": "#19212f",
+    "icons": [
+        {
+            "src": "./app-icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}
