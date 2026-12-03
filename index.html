@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
 
@@ -9,11 +13,18 @@
     <title>Group B | Experiment</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#19212f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
 </head>
+
 
 <body>
 
-    <!-- Navigation -->
+
 
     <header class="navbar">
 
@@ -257,6 +268,22 @@
         </p>
 
     </footer>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker
+                    .register("./service-worker.js")
+                    .then(() => {
+                        console.log("Offline app registered.");
+                    })
+                    .catch(error => {
+                        console.error("Offline setup failed:", error);
+                    });
+            });
+        }
+    </script>
+
 
 </body>
 
