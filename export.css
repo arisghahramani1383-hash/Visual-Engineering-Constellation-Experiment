@@ -1,0 +1,321 @@
+.export-container {
+    max-width: 1100px;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+}
+
+.export-container h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(36px, 6vw, 56px);
+
+    color: #f1f0ed;
+
+    margin: 0 0 20px;
+}
+
+.export-description {
+    color: #adb3c0;
+    font-size: 17px;
+    line-height: 1.7;
+
+    margin-bottom: 40px;
+}
+
+
+/* Statistics */
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.statistics-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    background: #13161e;
+    border: 1px solid #353d4b;
+    border-radius: 8px;
+
+    padding: 25px;
+}
+
+.statistics-card span {
+    color: #adb3c0;
+    font-size: 13px;
+}
+
+.statistics-card strong {
+    color: #d4ba83;
+
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: 400;
+}
+
+
+/* Export Cards */
+
+.export-card {
+    background: #13161e;
+
+    border: 1px solid #353d4b;
+    border-radius: 8px;
+
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.export-card h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+
+    color: #f1f0ed;
+
+    margin: 0 0 25px;
+}
+
+.export-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 25px 0;
+
+    border-bottom: 1px solid #353d4b;
+}
+
+.export-option:last-of-type {
+    border-bottom: none;
+    padding-bottom: 5px;
+}
+
+.export-option h3 {
+    color: #f1f0ed;
+    font-size: 17px;
+    font-weight: 500;
+
+    margin: 0 0 10px;
+}
+
+.export-option p {
+    color: #adb3c0;
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin: 0;
+}
+
+.export-option button {
+    flex-shrink: 0;
+    cursor: pointer;
+
+    min-height: 44px;
+}
+
+.export-option button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Participant Records */
+
+.records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.records-header h2 {
+    margin: 0;
+}
+
+.secondary-button {
+    background: transparent;
+
+    border: 1px solid #d4ba83;
+    border-radius: 4px;
+
+    color: #d4ba83;
+
+    padding: 10px 18px;
+
+    min-height: 44px;
+
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: #d4ba8315;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.participant-table {
+    width: 100%;
+    min-width: 700px;
+
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.participant-table th {
+    color: #d4ba83;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    padding: 15px 12px;
+
+    border-bottom: 1px solid #49515e;
+}
+
+.participant-table td {
+    color: #f1f0ed;
+
+    font-size: 14px;
+
+    padding: 18px 12px;
+
+    border-bottom: 1px solid #353d4b;
+}
+
+.participant-table .status-complete {
+    color: #8dc6a0;
+}
+
+.participant-table .status-pending {
+    color: #d4ba83;
+}
+
+
+/* Reset Data Button */
+
+.danger-button {
+    background: transparent;
+
+    border: 1px solid #d57878;
+    border-radius: 5px;
+
+    color: #d57878;
+
+    font-size: 14px;
+
+    padding: 14px 24px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.danger-button:hover {
+    background: #d57878;
+    color: #13161e;
+}
+
+.danger-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* Status Messages */
+
+#export-message {
+    color: #d4ba83;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    margin-top: 15px;
+}
+
+#export-message.error {
+    color: #ff8d8d;
+}
+
+.storage-note {
+    color: #adb3c0;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    margin: 25px 0;
+}
+
+
+/* Keyboard Accessibility */
+
+.export-container button:focus-visible {
+    outline: 2px solid #d4ba83;
+    outline-offset: 4px;
+}
+
+
+/* iPad and Mobile */
+
+@media (max-width: 900px) {
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .export-container {
+        padding: 35px 15px 50px;
+    }
+
+    .statistics-card {
+        padding: 20px;
+    }
+
+    .export-card {
+        padding: 20px;
+    }
+
+    .export-option {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .export-option button {
+        width: 100%;
+    }
+
+    .records-header h2 {
+        font-size: 23px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .danger-button {
+        transition: none;
+    }
+
+}

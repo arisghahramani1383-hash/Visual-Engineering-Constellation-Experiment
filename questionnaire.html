@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Questionnaire | Group B</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="questionnaire.css">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <span class="logo">
+            GROUP B
+        </span>
+
+        <span class="nav-label">
+            Visual Information Engineering
+        </span>
+
+    </header>
+
+
+    <main class="questionnaire-container">
+
+        <div class="questionnaire-meta">
+
+            <span id="participant-display"></span>
+
+            <span>Initial Questionnaire</span>
+
+        </div>
+
+
+        <h1>Questionnaire</h1>
+
+        <p class="questionnaire-description">
+
+            Please answer based on your previous
+            knowledge and experience.
+
+        </p>
+
+
+        <form id="questionnaire-form">
+
+            <section class="questionnaire-card">
+
+                <h2>
+                    How familiar are you with
+                    constellations?
+                </h2>
+
+                <p class="rating-instruction">
+                    Select a rating from 1 to 10.
+                </p>
+
+
+                <div class="star-rating" id="star-rating" role="group" aria-label="Familiarity rating">
+
+                    <button type="button" data-value="1">
+                        <span class="star">☆</span>
+                        <span class="star-number">1</span>
+                    </button>
+
+                    <button type="button" data-value="2">
+                        <span class="star">☆</span>
+                        <span class="star-number">2</span>
+                    </button>
+
+                    <button type="button" data-value="3">
+                        <span class="star">☆</span>
+                        <span class="star-number">3</span>
+                    </button>
+
+                    <button type="button" data-value="4">
+                        <span class="star">☆</span>
+                        <span class="star-number">4</span>
+                    </button>
+
+                    <button type="button" data-value="5">
+                        <span class="star">☆</span>
+                        <span class="star-number">5</span>
+                    </button>
+
+                    <button type="button" data-value="6">
+                        <span class="star">☆</span>
+                        <span class="star-number">6</span>
+                    </button>
+
+                    <button type="button" data-value="7">
+                        <span class="star">☆</span>
+                        <span class="star-number">7</span>
+                    </button>
+
+                    <button type="button" data-value="8">
+                        <span class="star">☆</span>
+                        <span class="star-number">8</span>
+                    </button>
+
+                    <button type="button" data-value="9">
+                        <span class="star">☆</span>
+                        <span class="star-number">9</span>
+                    </button>
+
+                    <button type="button" data-value="10">
+                        <span class="star">☆</span>
+                        <span class="star-number">10</span>
+                    </button>
+
+                </div>
+
+
+                <div class="rating-labels">
+
+                    <span>Not at all familiar</span>
+
+                    <span>Extremely familiar</span>
+
+                </div>
+
+
+                <div id="rating-result" class="rating-result" aria-live="polite">
+
+                    — / 10
+
+                </div>
+
+            </section>
+
+
+            <p id="questionnaire-error" class="questionnaire-error" role="alert"></p>
+
+
+            <div class="questionnaire-actions">
+
+                <button type="submit" id="continue-button" class="primary-button" disabled>
+
+                    Continue →
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>Group B · Visual Information Engineering</p>
+
+        <p>Ritsumeikan University · ISSE</p>
+
+    </footer>
+
+
+    <script src="Js/questionnaire.js"></script>
+
+</body>
+
+</html>

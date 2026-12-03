@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Survey | Group B</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="survey.css">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <span class="logo">
+            GROUP B
+        </span>
+
+        <span class="nav-label">
+            Visual Information Engineering
+        </span>
+
+    </header>
+
+
+    <main class="survey-container">
+
+        <section id="survey-section">
+
+            <div class="survey-meta">
+
+                <span id="participant-display"></span>
+
+                <span>Final Survey</span>
+
+            </div>
+
+
+            <h1>Survey</h1>
+
+            <p class="survey-description">
+
+                Please share your experience
+                of the experiment.
+
+            </p>
+
+
+            <!-- Survey Progress -->
+
+            <div class="survey-progress-header">
+
+                <span>Survey progress</span>
+
+                <span id="survey-progress-text">
+                    0 / 5
+                </span>
+
+            </div>
+
+            <div class="survey-progress-track">
+
+                <div id="survey-progress-bar"></div>
+
+            </div>
+
+
+            <!-- Survey Form -->
+
+            <form id="survey-form">
+
+                <div id="survey-questions"></div>
+
+
+                <!-- Optional Feedback -->
+
+                <section class="survey-card">
+
+                    <h2>Additional comments</h2>
+
+                    <p class="optional-label">
+                        Optional
+                    </p>
+
+                    <textarea id="additional-comments" rows="5" maxlength="2000" placeholder="Share your thoughts..."
+                        aria-label="Additional comments"></textarea>
+
+                </section>
+
+
+                <p id="survey-error" class="survey-error" role="alert"></p>
+
+
+                <div class="survey-actions">
+
+                    <button type="submit" id="submit-survey" class="primary-button" disabled>
+
+                        Submit Survey
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- Completion Screen -->
+
+        <section id="survey-completion" hidden>
+
+            <div class="completion-card">
+
+                <div class="completion-symbol">
+                    ✓
+                </div>
+
+                <h1>Thank you.</h1>
+
+                <p>
+                    Your responses have been recorded.
+                </p>
+
+                <p>
+                    You have successfully completed
+                    the experiment.
+                </p>
+
+                <div class="completion-participant">
+
+                    <span>Participant ID</span>
+
+                    <strong id="completed-participant">
+                    </strong>
+
+                </div>
+
+                <a href="index.html" class="primary-button">
+
+                    Return to Homepage
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>Group B · Visual Information Engineering</p>
+
+        <p>Ritsumeikan University · ISSE</p>
+
+    </footer>
+
+
+    <script src="Js/survey.js"></script>
+
+</body>
+
+</html>

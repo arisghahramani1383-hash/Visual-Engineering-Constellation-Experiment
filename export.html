@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Experiment Data | Group B</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="export.css">
+
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <span class="logo">GROUP B</span>
+
+        <span class="nav-label">
+            Researcher Access
+        </span>
+
+    </header>
+
+
+    <main class="export-container">
+
+        <h1>Experiment Data</h1>
+
+        <p class="export-description">
+            Manage and export collected participant responses.
+        </p>
+
+
+        <!-- Statistics -->
+
+        <div class="statistics-grid">
+
+            <div class="statistics-card">
+
+                <span>Recorded Sessions</span>
+
+                <strong id="total-participants">0</strong>
+
+            </div>
+
+            <div class="statistics-card">
+
+                <span>Completed Experiments</span>
+
+                <strong id="completed-participants">0</strong>
+
+            </div>
+
+            <div class="statistics-card">
+
+                <span>With Reference</span>
+
+                <strong id="wr-count">0</strong>
+
+            </div>
+
+            <div class="statistics-card">
+
+                <span>No Reference</span>
+
+                <strong id="nr-count">0</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- Export Options -->
+
+        <section class="export-card">
+
+            <h2>Export Data</h2>
+
+
+            <div class="export-option">
+
+                <div>
+
+                    <h3>Participant Summary</h3>
+
+                    <p>
+                        Questionnaire, scores and survey answers.
+                    </p>
+
+                </div>
+
+                <button type="button" id="export-summary" class="primary-button">
+
+                    Export CSV
+
+                </button>
+
+            </div>
+
+
+            <div class="export-option">
+
+                <div>
+
+                    <h3>Detailed Results</h3>
+
+                    <p>
+                        Individual constellation performance.
+                    </p>
+
+                </div>
+
+                <button type="button" id="export-details" class="primary-button">
+
+                    Export CSV
+
+                </button>
+
+            </div>
+
+
+            <div class="export-option">
+
+                <div>
+
+                    <h3>Full Data Backup</h3>
+
+                    <p>
+                        Complete raw data in JSON format.
+                    </p>
+
+                </div>
+
+                <button type="button" id="export-backup" class="primary-button">
+
+                    Export JSON
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Participant Records -->
+
+        <section class="export-card">
+
+            <div class="records-header">
+
+                <h2>Participant Records</h2>
+
+                <button type="button" id="refresh-data" class="secondary-button">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="participant-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Participant</th>
+
+                            <th>Condition</th>
+
+                            <th>Dataset</th>
+
+                            <th>Familiarity</th>
+
+                            <th>Immediate</th>
+
+                            <th>Delayed</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="participant-records">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Data Management -->
+
+        <section class="export-card">
+
+            <h2>Data Management</h2>
+
+            <div class="export-option">
+
+                <div>
+
+                    <h3>Reset Test Data</h3>
+
+                    <p>
+                        Permanently remove all locally stored
+                        participant responses and experimental
+                        results.
+                    </p>
+
+                </div>
+
+                <button type="button" id="reset-data" class="danger-button">
+
+                    Reset Data
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Status Message -->
+
+        <p id="export-message" role="status" aria-live="polite"></p>
+
+
+        <p class="storage-note">
+
+            Data is stored locally on this device.
+            Export a backup regularly.
+
+        </p>
+
+
+        <a href="index.html" class="primary-button">
+
+            Return to Homepage
+
+        </a>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>Group B · Visual Information Engineering</p>
+
+        <p>Ritsumeikan University · ISSE</p>
+
+    </footer>
+
+
+    <script src="Js/export.js"></script>
+
+</body>
+
+</html>

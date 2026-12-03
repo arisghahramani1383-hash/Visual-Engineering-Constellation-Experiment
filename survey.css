@@ -1,0 +1,378 @@
+/* ==========================================
+   GROUP B — SURVEY
+========================================== */
+
+
+/* Page Layout */
+
+.survey-container {
+    max-width: 1000px;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+}
+
+.survey-container [hidden] {
+    display: none !important;
+}
+
+.survey-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    color: #d4ba83;
+    font-size: 13px;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid #353d4b;
+
+    margin-bottom: 35px;
+}
+
+.survey-container h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 400;
+
+    color: #f1f0ed;
+
+    margin: 0 0 20px;
+}
+
+.survey-description {
+    color: #adb3c0;
+    font-size: 17px;
+    line-height: 1.8;
+
+    margin-bottom: 40px;
+}
+
+
+/* Progress Bar */
+
+.survey-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 13px;
+    color: #adb3c0;
+
+    margin-bottom: 12px;
+}
+
+#survey-progress-text {
+    color: #d4ba83;
+}
+
+.survey-progress-track {
+    height: 5px;
+
+    background: #353d4b;
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    margin-bottom: 35px;
+}
+
+#survey-progress-bar {
+    width: 0;
+    height: 100%;
+
+    background: #d4ba83;
+
+    transition: width 0.25s ease;
+}
+
+
+/* Question Cards */
+
+.survey-card {
+    background: #13161e;
+
+    border: 1px solid #353d4b;
+    border-radius: 8px;
+
+    padding: 30px;
+
+    margin-bottom: 22px;
+}
+
+.question-number {
+    color: #d4ba83;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    margin-bottom: 15px;
+}
+
+.survey-card h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.5;
+
+    color: #f1f0ed;
+
+    margin: 0 0 25px;
+}
+
+
+/* Rating Scale */
+
+.rating-options {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin: 25px 0 15px;
+}
+
+.rating-option {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 60px;
+
+    background: #19212f;
+
+    border: 1px solid #49515e;
+    border-radius: 5px;
+
+    color: #d4ba83;
+
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        background 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.rating-option.selected {
+    background: #d4ba83;
+    border-color: #d4ba83;
+
+    color: #19212f;
+}
+
+.rating-option:focus-visible {
+    outline: 2px solid #d4ba83;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+
+    .rating-option:not(.selected):hover {
+        background: #303747;
+        border-color: #d4ba83;
+    }
+
+}
+
+
+/* Rating Labels */
+
+.survey-rating-labels {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    font-size: 13px;
+    color: #adb3c0;
+}
+
+
+/* Additional Comments */
+
+.optional-label {
+    color: #adb3c0;
+    font-size: 13px;
+
+    margin-bottom: 15px;
+}
+
+#additional-comments {
+    display: block;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    min-height: 130px;
+
+    padding: 15px;
+
+    background: #19212f;
+    border: 1px solid #49515e;
+    border-radius: 5px;
+
+    color: #f1f0ed;
+
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+
+    resize: vertical;
+}
+
+#additional-comments::placeholder {
+    color: #7f8898;
+}
+
+#additional-comments:focus {
+    outline: none;
+    border-color: #d4ba83;
+}
+
+
+/* Submit Button */
+
+.survey-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 30px;
+}
+
+#submit-survey:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.survey-error {
+    color: #ff8d8d;
+    font-size: 14px;
+
+    margin-top: 20px;
+}
+
+
+/* Completion Screen */
+
+.completion-card {
+    text-align: center;
+
+    padding: 60px 30px;
+}
+
+.completion-symbol {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 75px;
+    height: 75px;
+
+    margin: 0 auto 35px;
+
+    border: 1px solid #d4ba83;
+    border-radius: 50%;
+
+    color: #d4ba83;
+    font-size: 32px;
+}
+
+.completion-card p {
+    color: #adb3c0;
+
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.completion-participant {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin: 35px auto;
+
+    color: #adb3c0;
+    font-size: 13px;
+}
+
+.completion-participant strong {
+    color: #d4ba83;
+
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+}
+
+
+/* iPad and Mobile */
+
+@media (max-width: 768px) {
+
+    .survey-container {
+        padding: 40px 25px 60px;
+    }
+
+    .survey-card {
+        padding: 25px;
+    }
+
+    .survey-card h2 {
+        font-size: 22px;
+    }
+
+    .rating-options {
+        gap: 8px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .survey-container {
+        padding: 30px 15px 50px;
+    }
+
+    .survey-card {
+        padding: 18px;
+    }
+
+    .survey-card h2 {
+        font-size: 20px;
+    }
+
+    .rating-option {
+        min-height: 48px;
+        font-size: 17px;
+    }
+
+    .survey-rating-labels {
+        font-size: 11px;
+    }
+
+    .survey-meta {
+        font-size: 11px;
+    }
+
+    .survey-actions button {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #survey-progress-bar,
+    .rating-option {
+        transition: none;
+    }
+
+}

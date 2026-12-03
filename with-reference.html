@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Group B | With Reference</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="with-reference.css">
+
+</head>
+
+
+<body data-condition="WR">
+
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            GROUP B
+        </a>
+
+        <span class="nav-label">
+            VISUAL INFORMATION ENGINEERING
+        </span>
+
+    </header>
+
+
+    <main class="experiment-container">
+
+
+        <!-- PARTICIPANT REGISTRATION -->
+
+        <section id="setup-section" class="experiment-section">
+
+            <p class="eyebrow">
+                PARTICIPANT REGISTRATION · WR
+            </p>
+
+            <h1>Before we begin.</h1>
+
+            <p class="section-description">
+
+                Enter the participant ID and constellation
+                set assigned to you by the researcher.
+
+            </p>
+
+
+            <form id="participant-form" class="participant-form">
+
+                <div class="form-group">
+
+                    <label for="participant-id">
+                        Participant ID
+                    </label>
+
+                    <input type="text" id="participant-id" placeholder="e.g. P001" pattern="[Pp][0-9]{3}" maxlength="4"
+                        autocomplete="off" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="dataset">
+                        Constellation Set
+                    </label>
+
+                    <select id="dataset" required>
+
+                        <option value="">
+                            Select your assigned set
+                        </option>
+
+                        <option value="6A">
+                            Set 6A
+                        </option>
+
+                        <option value="6B">
+                            Set 6B
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <p id="setup-error" class="error-message"></p>
+
+
+                <button type="submit" class="primary-button">
+
+                    Continue &rarr;
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- INSTRUCTIONS -->
+
+        <section id="instructions-section" class="experiment-section" hidden>
+
+            <p class="eyebrow">
+                EXPERIMENT INSTRUCTIONS
+            </p>
+
+            <h1>Your task.</h1>
+
+            <p class="section-description">
+
+                You will be presented with six star fields.
+
+                During the immediate test, Western
+                constellation patterns will be displayed
+                as visual references.
+
+            </p>
+
+            <p class="section-description">
+
+                Your task is to reconstruct the Chinese
+                constellations that you have learned.
+
+            </p>
+
+
+            <div class="instruction-card">
+
+                <h3>How to draw</h3>
+
+                <ol>
+
+                    <li>
+                        Select a star to begin a connection.
+                    </li>
+
+                    <li>
+                        Select another star to complete it.
+                    </li>
+
+                    <li>
+                        Recreate the Chinese constellation.
+                    </li>
+
+                    <li>
+                        Enter its name if you remember it.
+                    </li>
+
+                    <li>
+                        Submit your answer to continue.
+                    </li>
+
+                </ol>
+
+            </div>
+
+
+            <p class="section-description">
+
+                Gold lines represent the Western
+                constellation reference.
+
+                Blue lines represent your own drawing.
+
+                If a Chinese constellation connection overlaps
+                with a Western reference line, you must draw
+                that connection yourself.
+
+            </p>
+
+            <p class="section-description">
+
+                After the immediate test, you will have
+                a break followed by a delayed test without
+                visual references.
+
+            </p>
+
+
+            <button id="begin-test" class="primary-button">
+
+                Begin Immediate Test &rarr;
+
+            </button>
+
+        </section>
+
+
+        <!-- DRAWING EXPERIMENT -->
+
+        <section id="drawing-section" class="experiment-section" hidden>
+
+
+            <div class="experiment-header">
+
+                <div>
+
+                    <p id="test-phase" class="eyebrow">
+
+                        Immediate Test
+
+                    </p>
+
+                    <p id="current-dataset">
+                        Set 6A
+                    </p>
+
+                </div>
+
+
+                <span id="progress-text">
+                    1 / 6
+                </span>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div id="progress-bar" class="progress-bar"></div>
+
+            </div>
+
+
+            <p class="eyebrow">Western Constellation</p>
+
+            <h2 id="western-constellation-name"></h2>
+
+            <p>Reconstruct the corresponding Chinese constellation.</p>
+
+            <p class="section-description">
+
+                Connect the stars to recreate the Chinese
+                constellation pattern.
+
+            </p>
+
+
+            <!-- STAR FIELD -->
+
+            <div class="starfield-container">
+
+                <svg id="starfield" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg"
+                    style="width:100%; touch-action:none;">
+
+                    <g id="background-stars"></g>
+
+                    <g id="reference-lines"></g>
+
+                    <g id="user-lines"></g>
+
+                    <g id="interactive-stars"></g>
+
+                </svg>
+
+            </div>
+
+
+            <!-- LEGEND -->
+
+            <div class="legend">
+
+                <div id="reference-legend-item" class="legend-item">
+
+                    <span class="legend-line reference" style="background:#d4ba83;"></span>
+
+                    <span>
+                        Western Constellation Reference
+                    </span>
+
+                </div>
+
+
+                <div class="legend-item">
+
+                    <span class="legend-line user" style="background:#63b4ff;"></span>
+
+                    <span>Your Drawing</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAME ANSWER -->
+
+            <div class="form-group">
+
+                <label for="constellation-answer">
+
+                    Chinese Constellation Name
+
+                </label>
+
+                <input type="text" id="constellation-answer" placeholder="Enter the name if you remember it"
+                    autocomplete="off">
+
+            </div>
+
+
+            <!-- DRAWING CONTROLS -->
+
+            <div class="drawing-controls">
+
+                <button id="undo-button" class="secondary-button">
+
+                    Undo
+
+                </button>
+
+                <button id="clear-button" class="secondary-button">
+
+                    Clear
+
+                </button>
+
+                <button id="next-button" class="primary-button">
+
+                    Next Constellation &rarr;
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- BREAK -->
+
+        <section id="break-section" class="experiment-section" hidden>
+
+            <p class="eyebrow">
+                IMMEDIATE TEST COMPLETED
+            </p>
+
+            <h1>Time for a break.</h1>
+
+            <p class="section-description">
+
+                You have completed the first part
+                of the experiment.
+
+            </p>
+
+            <p class="section-description">
+
+                Please wait for the researcher's instructions
+                before beginning the delayed test.
+
+                During the next test, no constellation
+                reference lines will be provided.
+
+            </p>
+
+            <button id="begin-delayed-test" class="primary-button">
+
+                Begin Delayed Test &rarr;
+
+            </button>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <section id="completion-section" class="experiment-section" hidden>
+
+            <p class="eyebrow">
+                EXPERIMENT COMPLETED
+            </p>
+
+            <h1>Your results.</h1>
+
+            <p class="section-description">
+
+                You have completed both constellation tests.
+
+            </p>
+
+
+            <div class="results-grid">
+
+                <div class="result-card">
+
+                    <p>Immediate Test</p>
+
+                    <h2 id="immediate-score">
+                        0%
+                    </h2>
+
+                </div>
+
+
+                <div class="result-card">
+
+                    <p>Delayed Test</p>
+
+                    <h2 id="delayed-score">
+                        0%
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <p class="section-description">
+
+                Please complete the final survey
+                to finish your participation.
+
+            </p>
+
+
+            <a href="survey.html" class="primary-button">
+
+                Continue to survay &rarr;
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <footer>
+
+        <p class="footer-logo">GROUP B</p>
+
+        <p>Visual Information Engineering</p>
+
+        <p>Ritsumeikan University | ISSE</p>
+
+    </footer>
+
+
+    <script src="Js/drawing.js"></script>
+
+    <script src="Js/scoring.js"></script>
+
+    <script src="Js/script.js"></script>
+
+
+</body>
+
+</html>

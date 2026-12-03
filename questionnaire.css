@@ -1,0 +1,239 @@
+.questionnaire-container {
+    max-width: 1000px;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin: 0 auto;
+    padding: 60px 40px 80px;
+}
+
+.questionnaire-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    color: #d4ba83;
+    font-size: 13px;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid #353d4b;
+
+    margin-bottom: 35px;
+}
+
+.questionnaire-container h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 400;
+
+    color: #f1f0ed;
+    margin: 0 0 25px;
+}
+
+.questionnaire-description {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #adb3c0;
+
+    margin-bottom: 35px;
+}
+
+
+/* Question Card */
+
+.questionnaire-card {
+    background: #13161e;
+    border: 1px solid #353d4b;
+    border-radius: 8px;
+
+    padding: 35px;
+}
+
+.questionnaire-card h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 3.5vw, 32px);
+    font-weight: 400;
+
+    color: #f1f0ed;
+    margin: 0 0 18px;
+}
+
+.rating-instruction {
+    color: #adb3c0;
+    font-size: 15px;
+}
+
+
+/* Interactive Stars */
+
+.star-rating {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 4px;
+
+    margin: 40px 0 20px;
+}
+
+.star-rating button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 10px 0;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    color: #697382;
+}
+
+.star-rating .star {
+    font-family: Arial, sans-serif;
+    font-size: clamp(22px, 5vw, 52px);
+    line-height: 1.2;
+
+    transition:
+        color 0.15s ease,
+        transform 0.15s ease;
+}
+
+.star-rating .star-number {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+
+    color: #adb3c0;
+    margin-top: 12px;
+}
+
+.star-rating button.selected .star {
+    color: #d4ba83;
+}
+
+.star-rating button.selected .star-number {
+    color: #d4ba83;
+}
+
+.star-rating button:focus-visible {
+    outline: 2px solid #d4ba83;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (hover: hover) {
+
+    .star-rating button:hover .star {
+        color: #ead4aa;
+        transform: scale(1.1);
+    }
+
+}
+
+
+/* Rating Labels */
+
+.rating-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    color: #adb3c0;
+    font-size: 13px;
+}
+
+.rating-result {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: #d4ba83;
+
+    text-align: center;
+
+    margin-top: 35px;
+}
+
+
+/* Continue Button */
+
+.questionnaire-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 30px;
+}
+
+.questionnaire-actions button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.questionnaire-error {
+    color: #ff8d8d;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+
+/* iPad and Smaller Screens */
+
+@media (max-width: 768px) {
+
+    .questionnaire-container {
+        padding: 40px 25px 60px;
+    }
+
+    .questionnaire-card {
+        padding: 25px;
+    }
+
+    .star-rating {
+        gap: 2px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .questionnaire-container {
+        padding: 30px 15px 50px;
+    }
+
+    .questionnaire-card {
+        padding: 15px;
+    }
+
+    .star-rating .star {
+        font-size: 23px;
+    }
+
+    .star-rating .star-number {
+        font-size: 11px;
+    }
+
+    .rating-labels {
+        font-size: 11px;
+    }
+
+    .questionnaire-meta {
+        font-size: 11px;
+    }
+
+    .questionnaire-actions button {
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .star-rating .star {
+        transition: none;
+    }
+
+}
