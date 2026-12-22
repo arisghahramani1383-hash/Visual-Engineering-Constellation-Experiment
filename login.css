@@ -1,0 +1,1174 @@
+/* ==========================================
+   GROUP B — PARTICIPANT ACCESS
+   Login and Session Countdown
+========================================== */
+
+:root {
+
+    --login-background: #19212f;
+    --login-card: #131923;
+    --login-input: #0c1119;
+
+    --login-gold: #d4ba83;
+    --login-gold-hover: #e5cfa0;
+
+    --login-text: #f4efe4;
+    --login-muted: #b6bdca;
+    --login-border: #343d4b;
+
+    --login-success: #9eb5a3;
+    --login-error: #e99a9a;
+
+}
+
+
+/* ==========================================
+   1. GENERAL LAYOUT
+========================================== */
+
+body {
+
+    background: var(--login-background);
+    color: var(--login-text);
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+.login-container {
+
+    width: 100%;
+    max-width: 760px;
+
+    min-height: 70vh;
+
+    margin: 0 auto;
+    padding: 70px 28px 90px;
+
+    box-sizing: border-box;
+
+}
+
+
+/* ==========================================
+   2. LOGIN CARD
+========================================== */
+
+.login-card {
+
+    width: 100%;
+
+    padding: 44px 40px;
+
+    background: var(--login-card);
+
+    border: 1px solid var(--login-border);
+    border-radius: 10px;
+
+    text-align: center;
+
+    box-sizing: border-box;
+
+}
+
+.login-card .eyebrow {
+
+    color: var(--login-gold);
+
+    font-size: 11px;
+    font-weight: 400;
+
+    letter-spacing: 2.5px;
+
+    margin: 0 0 20px;
+
+}
+
+.login-card h1 {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    color: var(--login-text);
+
+    margin: 0 0 20px;
+
+}
+
+.login-description {
+
+    color: var(--login-muted);
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    max-width: 500px;
+
+    margin: 0 auto 32px;
+
+}
+
+
+/* ==========================================
+   3. PARTICIPANT LOGIN FORM
+========================================== */
+
+#login-form {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    margin: 0 auto;
+
+}
+
+.form-group {
+
+    text-align: left;
+
+    margin-bottom: 22px;
+
+}
+
+.form-group label {
+
+    display: block;
+
+    font-size: 14px;
+
+    color: var(--login-text);
+
+    margin-bottom: 12px;
+
+}
+
+#participant-id {
+
+    width: 100%;
+
+    min-height: 58px;
+
+    padding: 15px 18px;
+
+    background: var(--login-input);
+
+    border: 1px solid var(--login-border);
+    border-radius: 6px;
+
+    color: var(--login-text);
+
+    font-family: inherit;
+    font-size: 22px;
+
+    letter-spacing: 3px;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease;
+
+}
+
+#participant-id::placeholder {
+
+    color: #697383;
+
+    font-size: 16px;
+
+    letter-spacing: 1px;
+
+    text-transform: none;
+
+}
+
+#participant-id:focus {
+
+    outline: none;
+
+    border-color: var(--login-gold);
+
+    box-shadow:
+        0 0 0 2px rgba(212, 186, 131, 0.12);
+
+}
+
+
+/* ==========================================
+   4. PRIMARY BUTTONS
+========================================== */
+
+.login-card .primary-button {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 440px;
+
+    min-height: 56px;
+
+    margin: 18px auto 0;
+    padding: 16px 20px;
+
+    background: var(--login-gold);
+
+    color: var(--login-background);
+
+    border: 1px solid var(--login-gold);
+    border-radius: 6px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    touch-action: manipulation;
+
+    transition:
+
+        background-color 0.2s ease,
+
+        transform 0.15s ease;
+
+}
+
+.login-card .primary-button:hover {
+
+    background: var(--login-gold-hover);
+
+}
+
+.login-card .primary-button:active {
+
+    transform: scale(0.985);
+
+}
+
+.login-card .primary-button:focus-visible {
+
+    outline: 2px solid var(--login-gold);
+
+    outline-offset: 4px;
+
+}
+
+
+/* Disabled only during processing or errors */
+
+.login-card .primary-button:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+}
+
+
+/* Waiting-period button remains active */
+
+.session-button.waiting {
+
+    background: var(--login-gold);
+
+    color: var(--login-background);
+
+    border-color: var(--login-gold);
+
+    opacity: 1;
+
+    cursor: pointer;
+
+}
+
+.session-button.waiting:hover {
+
+    background: var(--login-gold-hover);
+
+}
+
+.session-button.ready {
+
+    background: var(--login-gold);
+
+    color: var(--login-background);
+
+}
+
+
+/* ==========================================
+   5. SECONDARY BUTTONS
+========================================== */
+
+.login-card .secondary-button {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 440px;
+
+    min-height: 52px;
+
+    margin: 14px auto 0;
+
+    padding: 14px 18px;
+
+    background: transparent;
+
+    color: var(--login-muted);
+
+    border: 1px solid var(--login-border);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition:
+
+        border-color 0.2s ease,
+
+        color 0.2s ease;
+
+}
+
+.login-card .secondary-button:hover {
+
+    border-color: var(--login-gold);
+
+    color: var(--login-gold);
+
+}
+
+.login-card .secondary-button:focus-visible {
+
+    outline: 2px solid var(--login-gold);
+
+    outline-offset: 3px;
+
+}
+
+.login-divider {
+
+    height: 1px;
+
+    max-width: 440px;
+
+    margin: 32px auto;
+
+    background: var(--login-border);
+
+}
+
+.registration-note {
+
+    color: var(--login-muted);
+
+    font-size: 13px;
+
+    margin-bottom: 14px;
+
+}
+
+.back-link {
+
+    display: inline-block;
+
+    margin-top: 28px;
+
+    color: var(--login-muted);
+
+    font-size: 13px;
+
+    text-decoration: none;
+
+}
+
+.back-link:hover {
+
+    color: var(--login-gold);
+
+}
+
+
+/* ==========================================
+   6. PARTICIPANT INFORMATION
+========================================== */
+
+.participant-information {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin: 30px 0;
+
+}
+
+.information-item {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 100px;
+
+    padding: 18px 12px;
+
+    background: var(--login-input);
+
+    border: 1px solid var(--login-border);
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+}
+
+.information-item span {
+
+    color: var(--login-muted);
+
+    font-size: 12px;
+
+    letter-spacing: 0.5px;
+
+}
+
+.information-item strong {
+
+    color: var(--login-text);
+
+    font-size: 17px;
+
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+
+}
+
+#status-participant-id {
+
+    color: var(--login-gold);
+
+    font-family: Georgia, serif;
+
+    font-size: 28px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* ==========================================
+   7. SESSION PROGRESS
+========================================== */
+
+.session-progress {
+
+    margin: 32px 0;
+
+    padding: 24px 20px;
+
+    background: var(--login-input);
+
+    border: 1px solid var(--login-border);
+    border-radius: 8px;
+
+    text-align: left;
+
+}
+
+.session-step {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+}
+
+.step-indicator {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--login-border);
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--login-muted);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    box-sizing: border-box;
+
+}
+
+.step-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 6px;
+
+}
+
+.step-content strong {
+
+    color: var(--login-text);
+
+    font-size: 14px;
+    font-weight: 500;
+
+}
+
+.step-content span {
+
+    color: var(--login-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+.step-status {
+
+    color: var(--login-muted);
+
+    font-size: 11px;
+
+    text-align: right;
+
+    flex-shrink: 0;
+
+}
+
+.step-connector {
+
+    width: 1px;
+    height: 26px;
+
+    margin: 5px 0 5px 18px;
+
+    background: var(--login-border);
+
+}
+
+
+/* Completed stage */
+
+.session-step.completed .step-indicator {
+
+    color: var(--login-success);
+
+    border-color: var(--login-success);
+
+    background: rgba(158, 181, 163, 0.08);
+
+}
+
+.session-step.completed .step-status {
+
+    color: var(--login-success);
+
+}
+
+
+/* Active stage */
+
+.session-step.active .step-indicator {
+
+    color: var(--login-background);
+
+    background: var(--login-gold);
+
+    border-color: var(--login-gold);
+
+}
+
+.session-step.active .step-status {
+
+    color: var(--login-gold);
+
+}
+
+
+/* Waiting stage */
+
+.session-step.waiting .step-indicator {
+
+    color: var(--login-gold);
+
+    border-color: var(--login-gold);
+
+    background: rgba(212, 186, 131, 0.05);
+
+}
+
+.session-step.waiting .step-status {
+
+    color: var(--login-gold);
+
+}
+
+
+/* ==========================================
+   8. COUNTDOWN SECTION
+========================================== */
+
+.countdown-section {
+
+    margin: 32px 0;
+
+    padding: 32px 22px;
+
+    background: rgba(212, 186, 131, 0.035);
+
+    border: 1px solid rgba(212, 186, 131, 0.35);
+
+    border-radius: 10px;
+
+    text-align: center;
+
+}
+
+.countdown-eyebrow {
+
+    color: var(--login-gold);
+
+    font-size: 10px;
+
+    letter-spacing: 2.5px;
+
+    margin: 0 0 16px;
+
+}
+
+.countdown-section h2 {
+
+    color: var(--login-text);
+
+    font-family: Georgia, serif;
+
+    font-size: 23px;
+
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    margin: 0 0 30px;
+
+}
+
+
+/* ==========================================
+   9. COUNTDOWN NUMBERS
+========================================== */
+
+.countdown-grid {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 10px;
+
+    max-width: 420px;
+
+    margin: 0 auto;
+
+}
+
+.countdown-unit {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.countdown-unit strong {
+
+    display: block;
+
+    color: var(--login-gold);
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(38px, 7vw, 60px);
+
+    font-weight: 400;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1;
+
+}
+
+.countdown-unit span {
+
+    color: var(--login-muted);
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+}
+
+.countdown-separator {
+
+    color: var(--login-gold);
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    line-height: 1.1;
+
+    opacity: 0.65;
+
+}
+
+
+/* ==========================================
+   10. COUNTDOWN PROGRESS BAR
+========================================== */
+
+.countdown-progress-track {
+
+    width: 100%;
+
+    max-width: 420px;
+
+    height: 5px;
+
+    margin: 30px auto 22px;
+
+    background: var(--login-border);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.countdown-progress-bar {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: var(--login-gold);
+
+    border-radius: 10px;
+
+    transition: width 0.5s linear;
+
+}
+
+
+/* ==========================================
+   11. NEXT SESSION INFORMATION
+========================================== */
+
+.countdown-availability {
+
+    color: var(--login-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin: 0 0 12px;
+
+}
+
+.countdown-availability strong {
+
+    display: block;
+
+    color: var(--login-text);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    margin-top: 4px;
+
+}
+
+.countdown-note {
+
+    color: var(--login-muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    max-width: 380px;
+
+    margin: 16px auto 0;
+
+}
+
+.session-information {
+
+    margin: 24px 0;
+
+    padding: 18px 20px;
+
+    background: var(--login-input);
+
+    border: 1px solid var(--login-border);
+
+    border-radius: 6px;
+
+}
+
+.session-information p {
+
+    color: var(--login-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    margin: 0;
+
+}
+
+
+/* ==========================================
+   12. INTERACTIVE STATUS MESSAGES
+========================================== */
+
+.session-action-message {
+
+    margin: 18px 0;
+
+    padding: 16px 18px;
+
+    background: rgba(212, 186, 131, 0.06);
+
+    border: 1px solid rgba(212, 186, 131, 0.3);
+
+    border-radius: 6px;
+
+    color: var(--login-gold);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    text-align: center;
+
+}
+
+.error-message {
+
+    color: var(--login-error);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    text-align: center;
+
+    margin: 16px 0;
+
+}
+
+.error-message:empty {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   13. TABLET RESPONSIVENESS
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+
+    .login-container {
+
+        max-width: 720px;
+
+        padding: 48px 28px 70px;
+
+    }
+
+    .login-card {
+
+        padding: 40px 32px;
+
+    }
+
+    .countdown-unit strong {
+
+        font-size: 60px;
+
+    }
+
+    .login-card .primary-button {
+
+        min-height: 60px;
+
+    }
+
+    .login-card .secondary-button {
+
+        min-height: 54px;
+
+    }
+
+}
+
+
+/* ==========================================
+   14. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .login-container {
+
+        padding: 36px 16px 60px;
+
+    }
+
+    .login-card {
+
+        padding: 30px 20px;
+
+    }
+
+    .login-card h1 {
+
+        font-size: 32px;
+
+    }
+
+    .login-card .eyebrow {
+
+        font-size: 10px;
+
+        letter-spacing: 1.8px;
+
+    }
+
+    .login-description {
+
+        font-size: 14px;
+
+    }
+
+    .participant-information {
+
+        gap: 10px;
+
+        margin: 24px 0;
+
+    }
+
+    .information-item {
+
+        min-height: 90px;
+
+        padding: 14px 8px;
+
+    }
+
+    .information-item strong {
+
+        font-size: 14px;
+
+    }
+
+    #status-participant-id {
+
+        font-size: 24px;
+
+    }
+
+    .session-progress {
+
+        padding: 20px 12px;
+
+    }
+
+    .session-step {
+
+        gap: 10px;
+
+    }
+
+    .step-indicator {
+
+        width: 32px;
+        height: 32px;
+
+        font-size: 12px;
+
+    }
+
+    .step-connector {
+
+        margin-left: 15px;
+
+    }
+
+    .step-content strong {
+
+        font-size: 13px;
+
+    }
+
+    .step-content span {
+
+        font-size: 10px;
+
+    }
+
+    .step-status {
+
+        font-size: 10px;
+
+    }
+
+    .countdown-section {
+
+        padding: 26px 12px;
+
+    }
+
+    .countdown-section h2 {
+
+        font-size: 20px;
+
+    }
+
+    .countdown-grid {
+
+        gap: 5px;
+
+    }
+
+    .countdown-unit strong {
+
+        font-size: clamp(28px, 10vw, 46px);
+
+    }
+
+    .countdown-unit span {
+
+        font-size: 9px;
+
+        letter-spacing: 0.5px;
+
+    }
+
+    .countdown-separator {
+
+        font-size: 30px;
+
+    }
+
+    .session-information {
+
+        padding: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   15. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-container * {
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   END OF LOGIN STYLESHEET
+========================================== */

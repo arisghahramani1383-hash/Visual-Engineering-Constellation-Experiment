@@ -832,3 +832,154 @@ footer p:not(.footer-logo) {
         font-size: 13px;
     }
 }
+
+/* =========================================
+   PARTICIPANT ACCESS
+========================================= */
+
+#participant-access {
+    scroll-margin-top: 40px;
+}
+
+.participant-access-grid {
+    align-items: stretch;
+}
+
+.access-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.access-icon {
+    color: #d4ba83;
+    margin-bottom: 22px;
+}
+
+.access-card .condition-code {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.access-card h3 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.access-card p {
+    color: #b6bdca;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.access-card .primary-button {
+    margin-top: auto;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.access-disabled {
+    background: transparent !important;
+    border: 1px solid #697383 !important;
+    color: #a0a8b5 !important;
+    cursor: not-allowed;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+@media (max-width: 600px) {
+
+    .participant-access-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .access-card h3 {
+        font-size: 25px;
+    }
+
+}
+
+/* ==========================================
+   RESEARCHER DASHBOARD ACCESS
+========================================== */
+
+.researcher-access {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 24px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(212, 186, 131, 0.12);
+
+}
+
+.researcher-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 8px 16px;
+
+    color: #929baa;
+
+    font-size: 11px;
+
+    letter-spacing: 0.8px;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+
+}
+
+.researcher-link:hover {
+
+    color: #d4ba83;
+
+}
+
+.researcher-link:focus-visible {
+
+    outline: 1px solid #d4ba83;
+
+    outline-offset: 4px;
+
+}
+
+.researcher-link span {
+
+    font-size: 13px;
+
+}
+
+@media (max-width: 600px) {
+
+    .researcher-access {
+
+        margin-top: 18px;
+
+    }
+
+    .researcher-link {
+
+        font-size: 12px;
+
+    }
+
+}

@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 
-
-<!DOCTYPE html>
-<html lang="en">
-
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,42 +12,39 @@
     <link rel="stylesheet" href="style.css">
 
     <link rel="manifest" href="./manifest.json">
+
     <meta name="theme-color" content="#19212f">
+
     <meta name="apple-mobile-web-app-capable" content="yes">
+
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 </head>
 
-
 <body>
-
-
 
     <header class="navbar">
 
-        <a href="index.html" class="logo">
-            GROUP B
-        </a>
+        <a class="logo" href="index.html">GROUP B</a>
 
         <span class="nav-label">
-            Visual Information Engineering
+            VISUAL INFORMATION ENGINEERING
         </span>
 
     </header>
 
-
     <main>
 
-        <!-- Welcome Section -->
+        <!-- HERO -->
 
         <section class="hero">
 
-            <div class="star-background" aria-hidden="true"></div>
+            <div class="star-background"></div>
 
             <div class="hero-content">
 
                 <p class="eyebrow">
-                    Ritsumeikan University · ISSE
+                    RITSUMEIKAN UNIVERSITY · ISSE
                 </p>
 
                 <h1>Welcome to our experiment.</h1>
@@ -60,111 +54,103 @@
                     recognition and visual learning.
                 </p>
 
-                <a href="#experiment" class="primary-button">
-
-                    Begin Experiment →
-
+                <a href="#participant-access" class="primary-button">
+                    Get Started
                 </a>
 
             </div>
 
         </section>
 
-
-        <!-- Participant Information -->
+        <!-- INTRODUCTION -->
 
         <section class="content-section">
 
             <h2>Before you begin</h2>
 
             <p>
-                Thank you for taking the time to participate
-                in our experiment.
+                All participants are required to complete
+                a short registration questionnaire before
+                taking part in the experiment.
             </p>
 
             <p>
-                Please have your assigned participant ID
-                ready before starting. Instructions will
-                be provided throughout the session.
-                If anything is unclear, feel free to ask
-                the researcher for assistance.
+                This study consists of two experimental
+                sessions conducted on separate days.
+            </p>
+
+            <p>
+                Please use the participant ID provided by
+                the researcher and keep it throughout
+                your participation. You will need the same
+                ID when returning for your second session.
             </p>
 
         </section>
 
-
-        <!-- Experimental Procedure -->
+        <!-- PROCEDURE -->
 
         <section class="content-section participant-guide">
 
             <h2>How it works</h2>
 
             <p class="guide-description">
-                Here's what to expect during your session.
+                Follow the stages below to complete
+                your participation.
             </p>
 
             <div class="experiment-timeline">
 
-                <!-- Step 1 -->
-
                 <div class="timeline-step">
 
-                    <span class="timeline-number">1</span>
+                    <div class="timeline-number">1</div>
 
-                    <h3>Registration</h3>
-
+                    <h3>Registration</
                     <p>
-                        Enter your participant ID
-                        and assigned constellation set.
+                        Complete the pre-experiment
+                        questionnaire using your
+                        assigned participant ID.
                     </p>
 
                 </div>
 
+                <div class="timeline-step">
 
-                <!-- Step 2 -->
+                    <div class="timeline-number">2</div>
+
+                    <h3>Learning Session</h3>
+
+                    <p>
+                        Follow the learning procedure
+                        provided by the researcher.
+                    </p>
+
+                </div>
 
                 <div class="timeline-step">
 
-                    <span class="timeline-number">2</span>
+                    <div class="timeline-number">3</div>
 
                     <h3>Experiment</h3>
 
                     <p>
-                        Complete the interactive tasks
-                        by following the instructions
-                        on screen.
+                        Complete your first session
+                        and return the following day
+                        for your second session.
                     </p>
 
                 </div>
 
-
-                <!-- Step 3 -->
-
                 <div class="timeline-step">
 
-                    <span class="timeline-number">3</span>
+                    <div class="timeline-number">4</div>
 
-                    <h3>Results</h3>
-
-                    <p>
-                        Review your results after
-                        completing the experiment.
-                    </p>
-
-                </div>
-
-
-                <!-- Step 4 -->
-
-                <div class="timeline-step">
-
-                    <span class="timeline-number">4</span>
-
-                    <h3>Questionnaire</h3>
+                    <h3>Final Survey</h3>
 
                     <p>
-                        Answer a few questions about
-                        your experience.
+                        Share your experience after
+                        completing both experimental
+                        sessions.
                     </p>
 
                 </div>
@@ -172,68 +158,95 @@
             </div>
 
             <p class="guide-note">
-                The questionnaire will be available
-                once you have completed the experiment.
+                Please follow the researcher's instructions
+                throughout each stage.
             </p>
 
         </section>
 
+        <!-- PARTICIPANT ACCESS -->
 
-        <!-- Experiment Selection -->
+        <section class="content-section experiment-selection" id="participant-access">
 
-        <section class="content-section experiment-selection" id="experiment">
-
-            <h2>Begin your experiment.</h2>
+            <h2>Participant Access</h2>
 
             <p>
-                Please select the experimental condition
-                assigned to you by the researcher.
+                Please select the appropriate option below.
             </p>
 
-            <div class="condition-grid">
+            <div class="condition-grid participant-access-grid">
 
-                <!-- With Reference -->
+                <!-- NEW PARTICIPANT -->
 
-                <article class="condition-card">
+                <article class="condition-card access-card">
+
+                    <div class="access-icon">
+
+                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                            <rect x="5" y="4" width="14" height="17" rx="2" />
+
+                            <rect x="9" y="2" width="6" height="4" rx="1" />
+
+                            <path d="M9 11h6 M9 15h6" />
+
+                        </svg>
+
+                    </div>
 
                     <span class="condition-code">
-                        CONDITION WR
+                        REGISTRATION
                     </span>
 
-                    <h3>With Reference</h3>
+                    <h3>New Participant</h3>
 
                     <p>
-                        Continue here if you have been
-                        assigned to the WR condition.
+                        Complete your registration and
+                        pre-experiment questionnaire.
                     </p>
 
-                    <a href="with-reference.html" class="primary-button">
+                    <a href="questionnaire.html" class="primary-button">
 
-                        Begin WR →
+                        Begin Questionnaire
 
                     </a>
 
                 </article>
 
+                <!-- REGISTERED PARTICIPANT -->
 
-                <!-- No Reference -->
+                <article class="condition-card access-card">
 
-                <article class="condition-card">
+                    <div class="access-icon">
+
+                        <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor"
+                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                            <path d="M14 4h5a1 1 0 0 1 1 1v14
+                                     a1 1 0 0 1-1 1h-5" />
+
+                            <path d="M3 12h12 M10 7l5 5-5 5" />
+
+                        </svg>
+
+                    </div>
 
                     <span class="condition-code">
-                        CONDITION NR
+                        EXPERIMENT ACCESS
                     </span>
 
-                    <h3>No Reference</h3>
+                    <h3>Registered Participant</h3>
 
                     <p>
-                        Continue here if you have been
-                        assigned to the NR condition.
+                        Access your assigned experiment
+                        or resume your participation
+                        using your participant ID.
                     </p>
 
-                    <a href="no-reference.html" class="primary-button">
+                    <a href="login.html" class="primary-button">
 
-                        Begin NR →
+                        Access Experiment
 
                     </a>
 
@@ -242,48 +255,58 @@
             </div>
 
             <p class="research-note">
-                Please complete only your assigned
-                experimental condition.
+                Already registered? Please use your existing
+                participant ID. You do not need to complete
+                the registration questionnaire again.
             </p>
 
         </section>
 
+        <div class="researcher-access">
+
+            <a href="export.html" class="researcher-link">
+
+                Researcher Dashboard
+
+                <span aria-hidden="true">↗</span>
+
+            </a>
+
+        </div>
+
+
     </main>
-
-
-    <!-- Footer -->
 
     <footer class="footer">
 
-        <p>
-            Group B · Visual Information Engineering
-        </p>
+        <p>Group B · Visual Information Engineering</p>
 
-        <p>
-            College of Information Science and Engineering
-        </p>
-
-        <p>
-            Ritsumeikan University · 2026
-        </p>
+        <p>Ritsumeikan University | ISSE · 2026</p>
 
     </footer>
 
     <script>
+
         if ("serviceWorker" in navigator) {
+
             window.addEventListener("load", () => {
+
                 navigator.serviceWorker
                     .register("./service-worker.js")
-                    .then(() => {
-                        console.log("Offline app registered.");
-                    })
                     .catch(error => {
-                        console.error("Offline setup failed:", error);
-                    });
-            });
-        }
-    </script>
 
+                        console.error(
+                            "Offline setup failed:",
+                            error
+                        );
+
+                    });
+
+            });
+
+        }
+
+    </script>
 
 </body>
 

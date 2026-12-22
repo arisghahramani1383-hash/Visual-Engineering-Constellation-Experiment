@@ -1,238 +1,1448 @@
+/* ==========================================
+   GROUP B — CONSTELLATION EXPERIMENT
+   Pre-Experiment Questionnaire
+========================================== */
+
+:root {
+
+    --q-background: #19212f;
+    --q-card: #131923;
+    --q-input: #0c1119;
+
+    --q-gold: #d4ba83;
+    --q-gold-hover: #e5cfa0;
+
+    --q-text: #f4efe4;
+    --q-muted: #b6bdca;
+    --q-border: #343d4b;
+
+    --q-error: #e99a9a;
+    --q-success: #9eb5a3;
+
+}
+
+
+/* ==========================================
+   1. GENERAL LAYOUT
+========================================== */
+
+body {
+
+    background: var(--q-background);
+    color: var(--q-text);
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
 .questionnaire-container {
-    max-width: 1000px;
+
     width: 100%;
-    box-sizing: border-box;
+    max-width: 920px;
 
     margin: 0 auto;
-    padding: 60px 40px 80px;
+    padding: 70px 32px 90px;
+
+    box-sizing: border-box;
+
 }
 
-.questionnaire-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
 
-    color: #d4ba83;
-    font-size: 13px;
+/* ==========================================
+   2. PAGE INTRODUCTION
+========================================== */
 
-    padding-bottom: 20px;
-    border-bottom: 1px solid #353d4b;
+.questionnaire-heading {
 
-    margin-bottom: 35px;
+    text-align: center;
+    margin-bottom: 48px;
+
 }
 
-.questionnaire-container h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(36px, 6vw, 56px);
+.questionnaire-heading .eyebrow {
+
+    color: var(--q-gold);
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+
+}
+
+.questionnaire-heading h1 {
+
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 48px);
+
     font-weight: 400;
+    line-height: 1.2;
 
-    color: #f1f0ed;
-    margin: 0 0 25px;
+    margin-bottom: 24px;
+
 }
 
-.questionnaire-description {
-    font-size: 17px;
-    line-height: 1.8;
-    color: #adb3c0;
+.questionnaire-heading p:not(.eyebrow) {
 
-    margin-bottom: 35px;
+    max-width: 680px;
+
+    margin: 0 auto 12px;
+
+    color: var(--q-muted);
+
+    font-size: 15px;
+    line-height: 1.9;
+
 }
 
 
-/* Question Card */
+/* ==========================================
+   3. QUESTIONNAIRE CARDS
+========================================== */
 
 .questionnaire-card {
-    background: #13161e;
-    border: 1px solid #353d4b;
-    border-radius: 8px;
 
-    padding: 35px;
+    background: var(--q-card);
+
+    border: 1px solid var(--q-border);
+    border-radius: 10px;
+
+    padding: 36px;
+
+    margin-bottom: 24px;
+
+    box-sizing: border-box;
+
 }
 
 .questionnaire-card h2 {
+
+    color: var(--q-gold);
+
     font-family: Georgia, serif;
-    font-size: clamp(23px, 3.5vw, 32px);
+    font-size: 26px;
     font-weight: 400;
 
-    color: #f1f0ed;
-    margin: 0 0 18px;
+    margin: 0 0 24px;
+
 }
 
-.rating-instruction {
-    color: #adb3c0;
-    font-size: 15px;
+.questionnaire-card p {
+
+    line-height: 1.8;
+
+}
+
+.section-description {
+
+    color: var(--q-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin-bottom: 28px;
+
 }
 
 
-/* Interactive Stars */
+/* ==========================================
+   4. QUESTION GROUPS
+========================================== */
 
-.star-rating {
-    display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
-    gap: 4px;
-
-    margin: 40px 0 20px;
-}
-
-.star-rating button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    background: transparent;
-    border: none;
+.question-group {
 
     min-width: 0;
-    min-height: 44px;
 
-    padding: 10px 0;
+    margin: 0 0 30px;
+    padding: 0;
+
+    border: none;
+
+}
+
+.question-group:last-child {
+
+    margin-bottom: 0;
+
+}
+
+.question-group label:not(.radio-option),
+
+.question-group legend {
+
+    display: block;
+
+    color: var(--q-text);
+
+    font-size: 15px;
+    font-weight: 500;
+
+    line-height: 1.7;
+
+    margin-bottom: 12px;
+
+}
+
+.question-group legend {
+
+    width: 100%;
+    padding: 0;
+
+}
+
+.field-note {
+
+    color: var(--q-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    margin: 10px 0 14px;
+
+}
+
+fieldset.question-group {
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid var(--q-border);
+
+}
+
+fieldset.question-group:last-child {
+
+    padding-bottom: 0;
+    border-bottom: none;
+
+}
+
+
+/* ==========================================
+   5. TEXT INPUTS AND SELECT MENUS
+========================================== */
+
+.questionnaire-container input[type="text"],
+
+.questionnaire-container input[type="number"],
+
+.questionnaire-container select,
+
+.questionnaire-container textarea {
+
+    display: block;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 14px 16px;
+
+    background: var(--q-input);
+    color: var(--q-text);
+
+    border: 1px solid var(--q-border);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 16px;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease;
+
+}
+
+.questionnaire-container textarea {
+
+    min-height: 110px;
+
+    line-height: 1.7;
+
+    resize: vertical;
+
+}
+
+.questionnaire-container select {
 
     cursor: pointer;
-    touch-action: manipulation;
 
-    color: #697382;
+    color-scheme: dark;
+
 }
 
-.star-rating .star {
-    font-family: Arial, sans-serif;
-    font-size: clamp(22px, 5vw, 52px);
-    line-height: 1.2;
+.questionnaire-container input::placeholder,
+
+.questionnaire-container textarea::placeholder {
+
+    color: #8993a3;
+
+}
+
+.questionnaire-container input:focus,
+
+.questionnaire-container select:focus,
+
+.questionnaire-container textarea:focus {
+
+    outline: none;
+
+    border-color: var(--q-gold);
+
+    box-shadow: 0 0 0 2px rgba(212, 186, 131, 0.12);
+
+}
+
+
+/* ==========================================
+   6. RADIO BUTTONS AND CHECKBOXES
+========================================== */
+
+.radio-options {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+
+}
+
+.radio-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-height: 50px;
+
+    padding: 13px 16px;
+
+    background: var(--q-input);
+
+    border: 1px solid var(--q-border);
+    border-radius: 6px;
+
+    color: var(--q-text);
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
 
     transition:
-        color 0.15s ease,
-        transform 0.15s ease;
+
+        border-color 0.2s ease,
+
+        background-color 0.2s ease;
+
 }
 
-.star-rating .star-number {
-    font-family: Arial, sans-serif;
-    font-size: 13px;
+.radio-option input[type="radio"],
 
-    color: #adb3c0;
-    margin-top: 12px;
+.radio-option input[type="checkbox"] {
+
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    flex-shrink: 0;
+
+    accent-color: var(--q-gold);
+
+    cursor: pointer;
+
 }
 
-.star-rating button.selected .star {
-    color: #d4ba83;
+.radio-option:has(input:checked) {
+
+    background: rgba(212, 186, 131, 0.07);
+
+    border-color: var(--q-gold);
+
 }
 
-.star-rating button.selected .star-number {
-    color: #d4ba83;
-}
+.radio-option:focus-within {
 
-.star-rating button:focus-visible {
-    outline: 2px solid #d4ba83;
-    outline-offset: 3px;
-    border-radius: 4px;
+    border-color: var(--q-gold);
+
 }
 
 @media (hover: hover) {
 
-    .star-rating button:hover .star {
-        color: #ead4aa;
-        transform: scale(1.1);
+    .radio-option:hover {
+
+        border-color: #897b60;
+
     }
 
 }
 
 
-/* Rating Labels */
+/* ==========================================
+   7. FAMILIARITY STAR RATINGS
+========================================== */
 
-.rating-labels {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
+.rating-question {
 
-    color: #adb3c0;
-    font-size: 13px;
+    padding: 28px 0;
+
+    border-bottom: 1px solid var(--q-border);
+
 }
 
-.rating-result {
-    font-family: Georgia, serif;
-    font-size: 34px;
-    color: #d4ba83;
+.rating-question:first-child {
+
+    padding-top: 8px;
+
+}
+
+.rating-question:last-child {
+
+    border-bottom: none;
+
+    padding-bottom: 0;
+
+}
+
+.rating-question h3 {
+
+    color: var(--q-text);
+
+    font-family: inherit;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    line-height: 1.7;
+
+    margin: 0 0 24px;
+
+}
+
+
+/* Star arrangement */
+
+.star-rating {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 560px;
+
+    margin: 0 auto;
+
+}
+
+
+/* Individual star button */
+
+.star-button {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 96px;
+
+    padding: 8px 0;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+
+    color: #697383;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+
+        color 0.2s ease,
+
+        background-color 0.2s ease,
+
+        transform 0.15s ease;
+
+}
+
+
+/* Actual star size */
+
+.star-button .star {
+
+    display: block;
+
+    font-family:
+
+        "Arial Unicode MS",
+
+        "Apple Symbols",
+
+        Arial,
+
+        sans-serif;
+
+    font-size: clamp(38px, 7vw, 64px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    color: inherit;
+
+}
+
+
+/* Number underneath each star */
+
+.star-button .star-number {
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1;
+
+    color: var(--q-muted);
+
+}
+
+
+/* Selected stars */
+
+.star-button.selected {
+
+    color: var(--q-gold);
+
+}
+
+.star-button.selected .star-number {
+
+    color: var(--q-gold);
+
+}
+
+.star-button:active {
+
+    transform: scale(0.94);
+
+}
+
+.star-button:focus-visible {
+
+    outline: 2px solid var(--q-gold);
+
+    outline-offset: 3px;
+
+}
+
+@media (hover: hover) {
+
+    .star-button:hover {
+
+        color: var(--q-gold-hover);
+
+        background: rgba(212, 186, 131, 0.05);
+
+    }
+
+}
+
+
+/* ==========================================
+   8. RATING SCALE LABELS
+========================================== */
+
+.rating-labels {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 8px;
+
+    max-width: 560px;
+
+    margin: 16px auto 0;
+
+    color: var(--q-muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+.rating-labels span:first-child {
+
+    text-align: left;
+
+}
+
+.rating-labels span:nth-child(2) {
 
     text-align: center;
 
-    margin-top: 35px;
 }
 
+.rating-labels span:last-child {
 
-/* Continue Button */
+    text-align: right;
 
-.questionnaire-actions {
-    display: flex;
-    justify-content: flex-end;
-
-    margin-top: 30px;
 }
 
-.questionnaire-actions button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
+.rating-result {
 
-.questionnaire-error {
-    color: #ff8d8d;
+    min-height: 24px;
+
+    margin: 20px 0 0;
+
+    text-align: center;
+
+    color: var(--q-gold);
+
     font-size: 14px;
-    margin-top: 20px;
+
+    font-weight: 500;
+
 }
 
 
-/* iPad and Smaller Screens */
+/* ==========================================
+   9. PARTICIPATION AGREEMENT
+========================================== */
 
-@media (max-width: 768px) {
+.consent-option {
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin-top: 26px;
+
+    padding: 20px;
+
+    background: var(--q-input);
+
+    border: 1px solid var(--q-border);
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+}
+
+.consent-option input {
+
+    width: 22px;
+    height: 22px;
+
+    margin: 2px 0 0;
+
+    flex-shrink: 0;
+
+    accent-color: var(--q-gold);
+
+}
+
+.consent-option span {
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+.consent-option:has(input:checked) {
+
+    border-color: var(--q-gold);
+
+    background: rgba(212, 186, 131, 0.05);
+
+}
+
+
+/* ==========================================
+   10. SUBMISSION BUTTON
+========================================== */
+
+#submit-questionnaire {
+
+    display: block;
+
+    width: 100%;
+
+    min-height: 56px;
+
+    padding: 16px 24px;
+
+    background: var(--q-gold);
+
+    color: var(--q-background);
+
+    border: 1px solid var(--q-gold);
+
+    border-radius: 6px;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    transition: background-color 0.2s ease;
+
+}
+
+#submit-questionnaire:hover {
+
+    background: var(--q-gold-hover);
+
+}
+
+#submit-questionnaire:disabled {
+
+    opacity: 0.6;
+
+    cursor: wait;
+
+}
+
+
+/* ==========================================
+   11. VALIDATION MESSAGES
+========================================== */
+
+.error-message {
+
+    color: var(--q-error);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    text-align: center;
+
+    margin: 18px 0;
+
+}
+
+.error-message:empty {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   12. REGISTRATION COMPLETION
+========================================== */
+
+.completion-card {
+
+    max-width: 660px;
+
+    margin: 0 auto;
+
+    padding: 48px 36px;
+
+    text-align: center;
+
+}
+
+.completion-card .eyebrow {
+
+    color: var(--q-gold);
+
+    font-size: 11px;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 20px;
+
+}
+
+.completion-card h1 {
+
+    font-family: Georgia, serif;
+
+    font-size: 42px;
+
+    font-weight: 400;
+
+    margin-bottom: 20px;
+
+}
+
+.completion-card p {
+
+    color: var(--q-muted);
+
+    font-size: 15px;
+
+    line-height: 1.8;
+
+}
+
+.participant-ticket {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+    max-width: 360px;
+
+    margin: 32px auto;
+
+    padding: 26px;
+
+    border: 1px solid var(--q-gold);
+
+    border-radius: 8px;
+
+    background: rgba(212, 186, 131, 0.04);
+
+}
+
+.participant-ticket span {
+
+    color: var(--q-muted);
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+
+}
+
+.participant-ticket strong {
+
+    color: var(--q-gold);
+
+    font-family: Georgia, serif;
+
+    font-size: 38px;
+
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+}
+
+.completion-card .primary-button,
+
+.completion-card .secondary-button {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 360px;
+
+    margin: 16px auto 0;
+
+    padding: 16px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    box-sizing: border-box;
+
+    border-radius: 6px;
+
+}
+
+.completion-card .secondary-button {
+
+    background: transparent;
+
+    border: 1px solid var(--q-border);
+
+    color: var(--q-muted);
+
+}
+
+
+/* ==========================================
+   13. TABLET RESPONSIVENESS
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1100px) {
 
     .questionnaire-container {
-        padding: 40px 25px 60px;
+
+        padding: 48px 28px 70px;
+
     }
 
     .questionnaire-card {
-        padding: 25px;
+
+        padding: 32px;
+
+    }
+
+    .star-button .star {
+
+        font-size: 60px;
+
+    }
+
+    .star-button {
+
+        min-height: 100px;
+
+    }
+
+}
+
+
+/* ==========================================
+   14. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .questionnaire-container {
+
+        padding: 36px 16px 60px;
+
+    }
+
+    .questionnaire-heading {
+
+        margin-bottom: 32px;
+
+    }
+
+    .questionnaire-heading h1 {
+
+        font-size: 32px;
+
+    }
+
+    .questionnaire-card {
+
+        padding: 22px 18px;
+
+        margin-bottom: 18px;
+
+    }
+
+    .questionnaire-card h2 {
+
+        font-size: 23px;
+
+    }
+
+    .question-group {
+
+        margin-bottom: 26px;
+
+    }
+
+    .radio-option {
+
+        padding: 13px;
+
+        min-height: 52px;
+
+    }
+
+    .star-rating {
+
+        gap: 3px;
+
+    }
+
+    .star-button {
+
+        min-height: 76px;
+
+        padding: 5px 0;
+
+    }
+
+    .star-button .star {
+
+        font-size: clamp(32px, 10vw, 48px);
+
+    }
+
+    .star-button .star-number {
+
+        font-size: 12px;
+
+    }
+
+    .rating-labels {
+
+        font-size: 10px;
+
+        gap: 5px;
+
+    }
+
+    .rating-result {
+
+        font-size: 13px;
+
+    }
+
+    .completion-card {
+
+        padding: 32px 20px;
+
+    }
+
+    .consent-option {
+
+        padding: 16px;
+
+    }
+
+}
+
+
+/* ==========================================
+   15. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .questionnaire-container * {
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   END OF QUESTIONNAIRE STYLESHEET
+========================================== */
+/* ==========================================
+   QUESTIONNAIRE V5 — LAYOUT REFINEMENTS
+========================================== */
+
+.questionnaire-container {
+    width: calc(100% - 40px);
+    max-width: 850px;
+    margin: 48px auto 70px;
+}
+
+.questionnaire-heading {
+    margin-bottom: 32px;
+}
+
+.questionnaire-heading h1 {
+    margin-bottom: 16px;
+}
+
+.confidentiality-note {
+    max-width: 650px;
+    margin: 22px auto 0;
+    padding: 16px 20px;
+    border: 1px solid rgba(212, 186, 131, 0.2);
+    border-radius: 6px;
+    background: rgba(212, 186, 131, 0.04);
+    color: #b6bdca;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.questionnaire-card {
+    padding: 30px;
+    margin-bottom: 20px;
+}
+
+.questionnaire-card h2 {
+    margin-bottom: 24px;
+    font-size: 25px;
+    font-weight: 400;
+    color: #d4ba83;
+}
+
+.question-group {
+    min-width: 0;
+    margin-bottom: 24px;
+    padding: 0;
+    border: none;
+}
+
+.question-group:last-child {
+    margin-bottom: 0;
+}
+
+.question-group legend,
+.question-group>label {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #f4efe4;
+    margin-bottom: 12px;
+}
+
+.question-note {
+    color: #b6bdca;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 6px 0 14px;
+}
+
+.radio-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    border: 1px solid #343d4b;
+    border-radius: 5px;
+    background: #19212f;
+    color: #f4efe4;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.radio-option:has(input:checked) {
+    border-color: #d4ba83;
+    background: rgba(212, 186, 131, 0.07);
+}
+
+.radio-option input[type="radio"],
+.radio-option input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #d4ba83;
+}
+
+.question-group input[type="text"],
+.question-group input[type="number"],
+.question-group select,
+.question-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    font-size: 16px;
+    padding: 12px 14px;
+    background: #0c1119;
+    border: 1px solid #343d4b;
+    border-radius: 5px;
+    color: #f4efe4;
+}
+
+.question-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.question-group input:focus,
+.question-group select:focus,
+.question-group textarea:focus {
+    outline: none;
+    border-color: #d4ba83;
+}
+
+/* ==========================================
+   LARGE FAMILIARITY STARS
+========================================== */
+
+.rating-question {
+    padding: 22px 0;
+    border-bottom: 1px solid #343d4b;
+}
+
+.rating-question:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.rating-question h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: #f4efe4;
+    margin-bottom: 18px;
+}
+
+.star-rating {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+.star-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+    min-height: 110px;
+    padding: 8px 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #697383;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.star-button .star {
+    display: block;
+    font-family: Arial, "Apple Symbols", sans-serif;
+    font-size: clamp(36px, 8vw, 76px);
+    font-weight: 400;
+    line-height: 1;
+    color: #697383;
+}
+
+.star-button.selected .star {
+    color: #d4ba83;
+}
+
+.star-button.selected {
+    color: #d4ba83;
+}
+
+.star-button:focus-visible {
+    outline: 1px solid #d4ba83;
+    outline-offset: 3px;
+}
+
+.star-number {
+    font-size: 14px;
+    color: #b6bdca;
+}
+
+.star-button.selected .star-number {
+    color: #d4ba83;
+}
+
+.rating-labels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 620px;
+    margin: 10px auto;
+    color: #929baa;
+    font-size: 12px;
+}
+
+.rating-labels span:first-child {
+    text-align: left;
+}
+
+.rating-labels span:last-child {
+    text-align: right;
+}
+
+.rating-result {
+    min-height: 24px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14px;
+    color: #d4ba83;
+}
+
+/* ==========================================
+   CONDITIONAL QUESTIONS
+========================================== */
+
+#eyesight-details-group,
+#vr-symptoms-group,
+#vr-frequency-group,
+#vr-severity-group {
+    margin-top: 22px;
+}
+
+#eyesight-details-group label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+#vr-symptoms-group,
+#vr-frequency-group,
+#vr-severity-group {
+    padding: 18px;
+    background: rgba(212, 186, 131, 0.035);
+    border: 1px solid rgba(212, 186, 131, 0.18);
+    border-radius: 6px;
+}
+
+#vr-symptoms-group legend,
+#vr-frequency-group legend {
+    padding: 0 8px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   PARTICIPATION AGREEMENT
+========================================== */
+
+.consent-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 14px;
+    line-height: 1.8;
+    cursor: pointer;
+}
+
+.consent-option input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    accent-color: #d4ba83;
+}
+
+.submit-button {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    margin: 24px auto 0;
+    font-size: 15px;
+}
+
+/* ==========================================
+   IPAD
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+
+    .questionnaire-container {
+        max-width: 760px;
+    }
+
+    .star-button .star {
+        font-size: 70px;
+    }
+
+    .star-button {
+        min-height: 112px;
+    }
+
+    .radio-option {
+        min-height: 52px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .questionnaire-container {
+        width: calc(100% - 28px);
+        margin: 28px auto 45px;
+    }
+
+    .questionnaire-card {
+        padding: 20px 16px;
+        margin-bottom: 16px;
+    }
+
+    .questionnaire-card h2 {
+        font-size: 22px;
+    }
+
+    .radio-options {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .question-group {
+        margin-bottom: 22px;
     }
 
     .star-rating {
         gap: 2px;
     }
 
-}
-
-@media (max-width: 480px) {
-
-    .questionnaire-container {
-        padding: 30px 15px 50px;
+    .star-button {
+        min-height: 80px;
+        padding: 6px 0;
     }
 
-    .questionnaire-card {
-        padding: 15px;
-    }
-
-    .star-rating .star {
-        font-size: 23px;
-    }
-
-    .star-rating .star-number {
-        font-size: 11px;
+    .star-button .star {
+        font-size: clamp(32px, 10vw, 48px);
     }
 
     .rating-labels {
-        font-size: 11px;
+        font-size: 10px;
     }
 
-    .questionnaire-meta {
-        font-size: 11px;
+    .confidentiality-note {
+        padding: 12px;
     }
 
-    .questionnaire-actions button {
-        width: 100%;
+    #vr-symptoms-group,
+    #vr-frequency-group,
+    #vr-severity-group {
+        padding: 12px;
     }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    .star-rating .star {
+    .star-button,
+    .radio-option {
         transition: none;
     }
 

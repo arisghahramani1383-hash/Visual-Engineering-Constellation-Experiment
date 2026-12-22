@@ -1,560 +1,1814 @@
 /* ==========================================
-   GROUP B — WITH REFERENCE
-   Page-specific stylesheet
+   GROUP B — EXPERIMENT STYLESHEET
+   Shared by WR and NR conditions
 ========================================== */
 
 
-/* 1. EXPERIMENT VARIABLES */
+/* 1. COLOR VARIABLES */
 
 :root {
-    --reference-color: #efc34f;
-    --drawing-color: #58a9f5;
+
+    --experiment-background: #19212f;
+    --experiment-surface: #131923;
+    --experiment-input: #0c1119;
+
+    --experiment-gold: #d4ba83;
+    --experiment-text: #f4efe4;
+    --experiment-muted: #b6bdca;
+    --experiment-border: #343d4b;
+
+    --reference-color: #d4ba83;
+    --drawing-color: #63b4ff;
     --sky-color: #020305;
+
+    --success-color: #9eb5a3;
+    --error-color: #e99a9a;
+
 }
 
 
-/* 2. SECTION VISIBILITY */
+/* 2. GENERAL SETTINGS */
+
+body {
+
+    background: var(--experiment-background);
+
+    color: var(--experiment-text);
+
+}
+
 
 [hidden] {
+
     display: none !important;
+
 }
 
 
-/* 3. MAIN EXPERIMENT CONTAINER */
-
 .experiment-container {
+
     width: 100%;
+
     max-width: 1100px;
+
     min-height: 80vh;
 
     margin: 0 auto;
-    padding: 60px 5%;
+
+    padding: 60px 5% 80px;
 
     box-sizing: border-box;
+
 }
 
-.experiment-label {
-    color: var(--gold, #d4ba83);
+
+.experiment-container * {
+
+    box-sizing: border-box;
+
+}
+
+
+.experiment-section {
+
+    width: 100%;
+
+}
+
+
+/* ==========================================
+   3. TYPOGRAPHY
+========================================== */
+
+.experiment-section .eyebrow {
+
+    color: var(--experiment-gold);
+
     font-size: 11px;
+
+    font-weight: 500;
+
     letter-spacing: 2px;
+
+    line-height: 1.6;
+
+    margin: 0 0 15px;
+
 }
 
-.experiment-container h1 {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(30px, 5vw, 52px);
+
+.experiment-section h1 {
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(32px, 5vw, 52px);
+
     font-weight: 400;
+
     line-height: 1.2;
 
-    margin-bottom: 24px;
+    color: var(--experiment-text);
+
+    margin: 0 0 24px;
+
 }
 
-.experiment-description {
+
+.experiment-section h2 {
+
+    font-family: Georgia, serif;
+
+    font-weight: 400;
+
+    color: var(--experiment-text);
+
+}
+
+
+.section-description {
+
     max-width: 750px;
 
-    color: var(--muted, #aeb2bf);
+    color: var(--experiment-muted);
+
     font-size: 15px;
+
     line-height: 1.9;
 
-    margin-bottom: 30px;
+    margin: 0 0 28px;
+
 }
 
 
-/* 4. EXPERIMENT PANELS */
+/* ==========================================
+   4. SESSION LOADING SCREEN
+========================================== */
 
-.experiment-panel {
-    width: 100%;
+#setup-section {
+
     max-width: 750px;
 
-    margin: 40px auto;
-    padding: 45px;
+    margin: 35px auto;
 
-    background-color: var(--surface, #10131b);
-
-    border: 1px solid var(--border, #30343e);
-    border-radius: 8px;
-
-    box-sizing: border-box;
 }
 
 
-/* 5. PARTICIPANT REGISTRATION */
+#setup-status {
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-
-    gap: 10px;
     margin-bottom: 25px;
-}
 
-.form-group label {
-    color: var(--text, #f2f1ee);
-    font-size: 14px;
-    font-weight: 500;
-}
-
-.form-group input,
-.form-group select {
-    width: 100%;
-    min-height: 52px;
-
-    padding: 14px 16px;
-
-    background-color: var(--background, #080a0f);
-    color: var(--text, #f2f1ee);
-
-    border: 1px solid var(--border, #30343e);
-    border-radius: 4px;
-
-    font-family: inherit;
-    font-size: 16px;
-
-    color-scheme: dark;
-    box-sizing: border-box;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-    outline: 1px solid var(--gold, #d4ba83);
-    border-color: var(--gold, #d4ba83);
-}
-
-.form-group input::placeholder {
-    color: #777d89;
-}
-
-#setup-error {
-    color: #ff9696;
-    font-size: 14px;
-    margin-bottom: 15px;
 }
 
 
-/* 6. EXPERIMENT INSTRUCTIONS */
+#setup-section .secondary-button {
 
-.instruction-list {
-    display: flex;
-    flex-direction: column;
+    display: inline-flex;
 
-    gap: 12px;
-    margin-bottom: 30px;
-}
-
-.instruction-list p {
-    padding: 18px;
-
-    background-color: var(--background, #080a0f);
-
-    border: 1px solid var(--border, #30343e);
-    border-radius: 4px;
-
-    color: var(--muted, #aeb2bf);
-
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-
-/* 7. TEST HEADING AND PROGRESS */
-
-.test-heading {
-    margin-bottom: 30px;
-}
-
-.test-information {
-    display: flex;
-    justify-content: space-between;
     align-items: center;
 
-    margin-bottom: 12px;
+    justify-content: center;
 
-    color: var(--muted, #aeb2bf);
-    font-size: 12px;
-    letter-spacing: 2px;
+    text-decoration: none;
+
 }
+
+
+/* ==========================================
+   5. INSTRUCTION SCREEN
+========================================== */
+
+#instructions-section {
+
+    max-width: 800px;
+
+    margin: 0 auto;
+
+}
+
+
+.instruction-card {
+
+    background: var(--experiment-surface);
+
+    border: 1px solid var(--experiment-border);
+
+    border-radius: 8px;
+
+    padding: 32px;
+
+    margin: 28px 0;
+
+}
+
+
+.instruction-card h2 {
+
+    font-size: 25px;
+
+    color: var(--experiment-gold);
+
+    margin: 0 0 20px;
+
+}
+
+
+.instruction-card p {
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    color: var(--experiment-muted);
+
+    margin: 14px 0;
+
+}
+
+
+.instruction-card p:last-child {
+
+    margin-bottom: 0;
+
+}
+
+
+.instruction-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    padding-left: 24px;
+
+    margin: 0 0 25px;
+
+}
+
+
+.instruction-list li {
+
+    color: var(--experiment-text);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    padding-left: 5px;
+
+}
+
+
+.instruction-list li::marker {
+
+    color: var(--experiment-gold);
+
+}
+
+
+#reference-instructions {
+
+    border-top: 1px solid var(--experiment-border);
+
+    padding-top: 25px;
+
+    margin-top: 25px;
+
+}
+
+
+#begin-test {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+}
+
+
+/* ==========================================
+   6. EXPERIMENT HEADER
+========================================== */
+
+.experiment-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 18px;
+
+}
+
+
+.experiment-header .eyebrow {
+
+    margin-bottom: 7px;
+
+}
+
+
+#current-dataset {
+
+    color: var(--experiment-muted);
+
+    font-size: 13px;
+
+    margin: 0;
+
+}
+
 
 #progress-text {
-    color: var(--gold, #d4ba83);
+
+    color: var(--experiment-gold);
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    font-variant-numeric: tabular-nums;
+
+    white-space: nowrap;
+
 }
+
+
+/* ==========================================
+   7. PROGRESS BAR
+========================================== */
 
 .progress-track {
+
     width: 100%;
+
     height: 4px;
 
-    margin-bottom: 25px;
+    background: var(--experiment-border);
 
-    background-color: #252a35;
+    border-radius: 4px;
 
-    border-radius: 10px;
     overflow: hidden;
+
+    margin-bottom: 32px;
+
 }
 
-#progress-bar {
-    width: 0;
+
+.progress-bar {
+
     height: 100%;
 
-    background-color: var(--gold, #d4ba83);
+    width: 0;
 
-    transition: width 0.3s ease;
+    background: var(--experiment-gold);
+
+    border-radius: 4px;
+
+    transition: width 0.25s ease;
+
 }
 
 
-/* 8. CONSTELLATION DRAWING AREA */
+/* ==========================================
+   8. CONSTELLATION HEADING
+========================================== */
 
-.drawing-area {
+.constellation-heading {
+
+    margin-bottom: 24px;
+
+}
+
+
+.constellation-heading .eyebrow {
+
+    margin-bottom: 10px;
+
+}
+
+
+#western-constellation-name {
+
+    font-size: clamp(28px, 4vw, 40px);
+
+    line-height: 1.3;
+
+    margin: 0 0 12px;
+
+}
+
+
+.constellation-heading .section-description {
+
+    margin-bottom: 0;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================
+   9. INTERACTIVE STAR FIELD
+========================================== */
+
+.starfield-container {
+
     width: 100%;
 
-    background-color: var(--sky-color);
+    background: var(--sky-color);
 
-    border: 1px solid var(--border, #30343e);
+    border: 1px solid var(--experiment-border);
+
     border-radius: 8px;
 
     overflow: hidden;
+
 }
 
+
 #starfield {
+
     display: block;
 
     width: 100%;
+
     height: auto;
+
     max-height: 65vh;
 
-    background-color: var(--sky-color);
+    margin: 0 auto;
+
+    background: var(--sky-color);
 
     cursor: crosshair;
-
-    /* Prevent scrolling while drawing */
 
     touch-action: none;
 
     user-select: none;
+
     -webkit-user-select: none;
 
     -webkit-touch-callout: none;
-}
 
-.drawing-hint {
-    padding: 14px;
+    -webkit-tap-highlight-color: transparent;
 
-    text-align: center;
-
-    color: var(--muted, #aeb2bf);
-    font-size: 12px;
-
-    border-top: 1px solid var(--border, #30343e);
 }
 
 
-/* 9. BACKGROUND STARS */
-
-.background-star {
-    fill: #ffffff;
-    opacity: 0.25;
-
-    pointer-events: none;
-}
-
-
-/* 10. INTERACTIVE STARS */
-
-.interactive-star {
-    fill: #ffffff;
-
-    pointer-events: none;
-}
-
-.star-hitbox {
-    fill: transparent;
+.star-group {
 
     cursor: pointer;
-}
 
-.selected-star {
-    fill: var(--drawing-color);
+    touch-action: none;
 
-    filter: drop-shadow(0 0 5px var(--drawing-color));
 }
 
 
-/* 11. CHINESE REFERENCE LINES */
-
-.chinese-line {
-    stroke: var(--reference-color);
-    stroke-width: 2.5;
-
-    stroke-linecap: round;
-    stroke-linejoin: round;
-
-    opacity: 0.85;
+.star-dot {
 
     pointer-events: none;
+
 }
 
 
-/* 12. PARTICIPANT DRAWING LINES */
+.reference-line {
+
+    stroke: var(--reference-color);
+
+    stroke-width: 2;
+
+    stroke-linecap: round;
+
+    pointer-events: none;
+
+}
+
 
 .user-line {
+
     stroke: var(--drawing-color);
-    stroke-width: 3;
+
+    stroke-width: 3.5;
 
     stroke-linecap: round;
-    stroke-linejoin: round;
 
     pointer-events: none;
+
 }
 
 
-/* 13. DRAWING LEGEND */
+/* ==========================================
+   10. DRAWING LEGEND
+========================================== */
 
-.drawing-legend {
+.legend {
+
     display: flex;
+
     justify-content: center;
+
     align-items: center;
+
     flex-wrap: wrap;
 
     gap: 25px;
-    padding: 18px;
+
+    padding: 18px 0;
+
 }
 
+
 .legend-item {
+
     display: flex;
+
     align-items: center;
 
     gap: 10px;
 
-    color: var(--muted, #aeb2bf);
+    color: var(--experiment-muted);
+
     font-size: 12px;
+
 }
 
+
 .legend-line {
+
     display: inline-block;
 
     width: 28px;
+
     height: 3px;
 
-    border-radius: 3px;
-}
+    border-radius: 2px;
 
-.reference-legend {
-    background-color: var(--reference-color);
-}
-
-.drawing-legend-color {
-    background-color: var(--drawing-color);
 }
 
 
-/* 14. DRAWING CONTROLS */
+.legend-line.reference {
 
-.drawing-controls {
-    display: grid;
+    background: var(--reference-color);
 
-    grid-template-columns: 1fr 1fr 2fr;
-
-    gap: 15px;
-    margin-top: 25px;
 }
+
+
+.legend-line.user {
+
+    background: var(--drawing-color);
+
+}
+
+
+/* ==========================================
+   11. BUTTON STYLES
+========================================== */
 
 .experiment-container button {
+
     font-family: inherit;
+
     cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
 }
 
-.experiment-container .primary-button {
-    border: none;
-}
 
-.secondary-button {
+.experiment-container .primary-button,
+
+.experiment-container .secondary-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
     min-height: 52px;
 
-    padding: 12px 25px;
+    padding: 14px 24px;
 
-    background-color: transparent;
-    color: var(--text, #f2f1ee);
+    border-radius: 5px;
 
-    border: 1px solid var(--border, #30343e);
-    border-radius: 4px;
+    font-family: inherit;
 
     font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    text-decoration: none;
 
     transition:
+
         background-color 0.2s ease,
-        border-color 0.2s ease;
+
+        border-color 0.2s ease,
+
+        opacity 0.2s ease;
+
 }
 
-.secondary-button:hover {
-    background-color: var(--surface, #10131b);
-    border-color: var(--gold, #d4ba83);
+
+.experiment-container .primary-button {
+
+    background: var(--experiment-gold);
+
+    color: #19212f;
+
+    border: 1px solid var(--experiment-gold);
+
 }
 
-.secondary-button:active {
-    transform: scale(0.98);
+
+.experiment-container .secondary-button {
+
+    background: transparent;
+
+    color: var(--experiment-text);
+
+    border: 1px solid #46505e;
+
 }
 
-.experiment-container button:disabled {
+
+.experiment-container .primary-button:disabled,
+
+.experiment-container .secondary-button:disabled {
+
     opacity: 0.4;
+
     cursor: not-allowed;
+
 }
 
 
-/* 15. CONSTELLATION NAME ANSWER */
+.experiment-container button:focus-visible,
 
-.answer-section {
-    margin-top: 25px;
-    margin-bottom: 25px;
-}
+.experiment-container a:focus-visible {
 
-.answer-section label {
-    display: block;
+    outline: 2px solid var(--experiment-gold);
 
-    margin-bottom: 12px;
+    outline-offset: 4px;
 
-    color: var(--text, #f2f1ee);
-    font-size: 14px;
-}
-
-.answer-section input {
-    width: 100%;
-    min-height: 52px;
-
-    padding: 14px 16px;
-
-    background-color: var(--surface, #10131b);
-    color: var(--text, #f2f1ee);
-
-    border: 1px solid var(--border, #30343e);
-    border-radius: 4px;
-
-    font-family: inherit;
-    font-size: 16px;
-
-    box-sizing: border-box;
-}
-
-.answer-section input:focus {
-    outline: 1px solid var(--gold, #d4ba83);
 }
 
 
-/* 16. FINAL RESULTS */
+@media (hover: hover) {
 
-.score-grid {
+    .experiment-container .primary-button:not(:disabled):hover {
+
+        background: #e3cc9c;
+
+        border-color: #e3cc9c;
+
+    }
+
+
+    .experiment-container .secondary-button:not(:disabled):hover {
+
+        background: var(--experiment-surface);
+
+        border-color: var(--experiment-gold);
+
+    }
+
+}
+
+
+/* ==========================================
+   12. DRAWING TOOLS — UNDO AND CLEAR
+========================================== */
+
+.drawing-tools {
+
     display: grid;
 
     grid-template-columns: 1fr 1fr;
 
-    gap: 15px;
-    margin: 30px 0;
+    gap: 12px;
+
+    margin: 0 0 28px;
+
 }
 
-.score-card {
-    padding: 25px;
 
-    background-color: var(--background, #080a0f);
+.drawing-tools button {
 
-    border: 1px solid var(--border, #30343e);
-    border-radius: 6px;
+    width: 100%;
+
+    min-height: 46px;
+
+}
+
+
+/* ==========================================
+   13. CONSTELLATION NAME INPUT
+========================================== */
+
+.form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin: 25px 0 15px;
+
+}
+
+
+.form-group label {
+
+    color: var(--experiment-text);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+}
+
+
+.form-group input {
+
+    width: 100%;
+
+    min-height: 54px;
+
+    padding: 14px 16px;
+
+    background: var(--experiment-input);
+
+    border: 1px solid var(--experiment-border);
+
+    border-radius: 5px;
+
+    color: var(--experiment-text);
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    outline: none;
+
+    color-scheme: dark;
+
+    transition: border-color 0.2s ease;
+
+}
+
+
+.form-group input::placeholder {
+
+    color: #7f8998;
+
+}
+
+
+.form-group input:focus {
+
+    border-color: var(--experiment-gold);
+
+}
+
+
+/* ==========================================
+   14. AUTOMATIC SAVE STATUS
+========================================== */
+
+.save-status {
+
+    min-height: 20px;
+
+    margin: 8px 0;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+
+    color: var(--success-color);
+
+}
+
+
+.save-status[data-state="saving"] {
+
+    color: var(--experiment-muted);
+
+}
+
+
+.save-status[data-state="error"] {
+
+    color: var(--error-color);
+
+}
+
+
+/* ==========================================
+   15. ERROR MESSAGES
+========================================== */
+
+.error-message {
+
+    color: var(--error-color);
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    margin: 12px 0;
+
+}
+
+
+.error-message:empty {
+
+    display: none;
+
+}
+
+
+/* ==========================================
+   16. PREVIOUS AND NEXT BUTTONS
+========================================== */
+
+.drawing-controls {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.6fr;
+
+    gap: 15px;
+
+    margin: 20px 0;
+
+}
+
+
+.drawing-controls button {
+
+    width: 100%;
+
+    min-height: 54px;
+
+}
+
+
+.navigation-note {
+
+    color: var(--experiment-muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
 
     text-align: center;
+
+    margin: 15px auto 0;
+
+    max-width: 650px;
+
 }
 
-.score-card p {
-    color: var(--muted, #aeb2bf);
-    font-size: 13px;
+
+/* ==========================================
+   17. SESSION REVIEW SCREEN
+========================================== */
+
+#review-section {
+
+    max-width: 750px;
+
+    margin: 40px auto;
+
 }
 
-.score-card h2 {
-    margin-top: 10px;
+
+#review-section .instruction-card {
+
+    border-left: 3px solid var(--experiment-gold);
+
+}
+
+
+#review-section .drawing-controls {
+
+    margin-top: 30px;
+
+}
+
+
+/* ==========================================
+   18. DAY 1 COMPLETION SCREEN
+========================================== */
+
+#break-section {
+
+    max-width: 750px;
+
+    margin: 0 auto;
+
+}
+
+
+.session-completion-card {
+
+    background: var(--experiment-surface);
+
+    border: 1px solid var(--experiment-gold);
+
+    border-radius: 8px;
+
+    padding: 35px;
+
+    margin: 30px 0;
+
+    text-align: center;
+
+}
+
+
+.session-completion-card .eyebrow {
+
+    font-size: 10px;
+
+    letter-spacing: 2.5px;
+
+    margin-bottom: 15px;
+
+}
+
+
+.session-completion-card .participant-ticket {
+
+    color: var(--experiment-gold);
 
     font-family: Georgia, serif;
-    font-size: 42px;
+
+    font-size: clamp(42px, 7vw, 60px);
+
     font-weight: 400;
 
-    color: var(--gold, #d4ba83);
+    letter-spacing: 5px;
+
+    margin: 15px 0 20px;
+
+    user-select: text;
+
+    -webkit-user-select: text;
+
+}
+
+
+.session-completion-card p:not(.eyebrow) {
+
+    color: var(--experiment-muted);
+
+    font-size: 14px;
+
+    line-height: 1.9;
+
+    max-width: 430px;
+
+    margin: 0 auto;
+
+}
+
+
+#day1-home-button {
+
+    width: 100%;
+
+    margin-top: 8px;
+
 }
 
 
 /* ==========================================
-   17. IPAD RESPONSIVE DESIGN
+   19. DAY 2 COMPLETION AND RESULTS
 ========================================== */
 
-@media screen and (max-width: 1024px) {
+#completion-section {
+
+    max-width: 800px;
+
+    margin: 0 auto;
+
+}
+
+
+.results-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin: 32px 0;
+
+}
+
+
+.result-card {
+
+    background: var(--experiment-surface);
+
+    border: 1px solid var(--experiment-border);
+
+    border-radius: 8px;
+
+    padding: 32px 20px;
+
+    text-align: center;
+
+}
+
+
+.result-card p {
+
+    color: var(--experiment-muted);
+
+    font-size: 14px;
+
+    margin: 0 0 20px;
+
+}
+
+
+.result-card h2 {
+
+    color: var(--experiment-gold);
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    font-weight: 400;
+
+    font-variant-numeric: tabular-nums;
+
+    margin: 0;
+
+}
+
+
+#continue-survey-button {
+
+    width: 100%;
+
+    margin-top: 10px;
+
+}
+
+
+/* ==========================================
+   20. TABLET AND IPAD RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1024px) {
 
     .experiment-container {
-        padding: 40px 4%;
+
+        padding: 40px 4% 60px;
+
     }
 
-    .experiment-panel {
-        padding: 30px;
-        margin: 20px auto;
+
+    .instruction-card {
+
+        padding: 28px;
+
     }
+
 
     #starfield {
+
         max-height: 65vh;
+
     }
 
-    .drawing-controls button {
+
+    .experiment-container .primary-button,
+
+    .experiment-container .secondary-button {
+
         min-height: 56px;
+
     }
 
-    .form-group input,
-    .form-group select {
+
+    .form-group input {
+
         min-height: 56px;
+
+    }
+
+
+    .drawing-tools button {
+
+        min-height: 48px;
+
+    }
+
+
+    .constellation-heading {
+
+        margin-bottom: 20px;
+
     }
 
 }
 
 
 /* ==========================================
-   18. MOBILE RESPONSIVE DESIGN
+   21. TABLET LANDSCAPE
 ========================================== */
 
-@media screen and (max-width: 600px) {
+@media (max-width: 1366px) and (orientation: landscape) and (max-height: 900px) {
 
     .experiment-container {
-        padding: 30px 5%;
+
+        padding-top: 30px;
+
     }
 
-    .experiment-panel {
-        padding: 24px;
+
+    #starfield {
+
+        max-height: 60vh;
+
     }
 
-    .experiment-label {
-        font-size: 9px;
-        letter-spacing: 1px;
+
+    .progress-track {
+
+        margin-bottom: 22px;
+
     }
 
-    .experiment-description {
-        font-size: 14px;
+
+    .constellation-heading {
+
+        margin-bottom: 18px;
+
     }
 
-    .drawing-controls {
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-    }
 
-    #next-button {
-        grid-column: 1 / -1;
+    .legend {
 
-        width: 100%;
-        max-width: none;
-    }
+        padding: 14px 0;
 
-    .drawing-legend {
-        gap: 12px;
-    }
-
-    .score-card {
-        padding: 15px;
-    }
-
-    .score-card h2 {
-        font-size: 32px;
-    }
-
-    .experiment-panel .primary-button {
-        width: 100%;
-        max-width: none;
     }
 
 }
+
+
+/* ==========================================
+   22. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .experiment-container {
+
+        padding: 30px 5% 50px;
+
+    }
+
+
+    .experiment-section h1 {
+
+        font-size: 34px;
+
+    }
+
+
+    .section-description {
+
+        font-size: 14px;
+
+    }
+
+
+    .instruction-card {
+
+        padding: 22px;
+
+    }
+
+
+    .instruction-card h2 {
+
+        font-size: 23px;
+
+    }
+
+
+    .instruction-list {
+
+        gap: 12px;
+
+        padding-left: 20px;
+
+    }
+
+
+    .experiment-header {
+
+        gap: 10px;
+
+    }
+
+
+    .progress-track {
+
+        margin-bottom: 25px;
+
+    }
+
+
+    #western-constellation-name {
+
+        font-size: 29px;
+
+    }
+
+
+    .legend {
+
+        gap: 15px;
+
+        padding: 16px 0;
+
+    }
+
+
+    .legend-item {
+
+        font-size: 11px;
+
+        gap: 7px;
+
+    }
+
+
+    .legend-line {
+
+        width: 22px;
+
+    }
+
+
+    .drawing-tools {
+
+        gap: 10px;
+
+        margin-bottom: 20px;
+
+    }
+
+
+    .drawing-controls {
+
+        grid-template-columns: 1fr 1.4fr;
+
+        gap: 10px;
+
+    }
+
+
+    .drawing-controls button {
+
+        font-size: 12px;
+
+        padding: 12px 10px;
+
+    }
+
+
+    .session-completion-card {
+
+        padding: 28px 20px;
+
+    }
+
+
+    .results-grid {
+
+        gap: 12px;
+
+    }
+
+
+    .result-card {
+
+        padding: 25px 12px;
+
+    }
+
+
+    .result-card p {
+
+        font-size: 12px;
+
+    }
+
+
+    .result-card h2 {
+
+        font-size: 32px;
+
+    }
+
+
+    #review-section {
+
+        margin-top: 15px;
+
+    }
+
+}
+
+
+/* ==========================================
+   23. REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experiment-container * {
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}
+
+/* ==========================================
+   DAY 1 COMPLETION — RETENTION COUNTDOWN
+========================================== */
+
+.retention-countdown {
+
+    width: 100%;
+    max-width: 540px;
+
+    margin: 32px auto;
+    padding: 32px 24px;
+
+    background: rgba(212, 186, 131, 0.035);
+
+    border: 1px solid rgba(212, 186, 131, 0.35);
+    border-radius: 10px;
+
+    text-align: center;
+
+    box-sizing: border-box;
+
+}
+
+.retention-countdown[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* Countdown heading */
+
+.retention-eyebrow {
+
+    color: #d4ba83;
+
+    font-size: 10px;
+
+    letter-spacing: 2.5px;
+
+    margin: 0 0 16px;
+
+}
+
+.retention-countdown h2 {
+
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+    font-weight: 400;
+
+    color: #f4efe4;
+
+    line-height: 1.4;
+
+    margin: 0 0 30px;
+
+}
+
+
+/* ==========================================
+   COUNTDOWN CLOCK
+========================================== */
+
+.retention-clock {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 12px;
+
+    max-width: 420px;
+
+    margin: 0 auto;
+
+}
+
+.retention-unit {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 12px;
+
+}
+
+.retention-unit strong {
+
+    display: block;
+
+    color: #d4ba83;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(36px, 7vw, 60px);
+
+    font-weight: 400;
+
+    font-variant-numeric: tabular-nums;
+
+    line-height: 1;
+
+}
+
+.retention-unit span {
+
+    color: #b6bdca;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+
+}
+
+.retention-separator {
+
+    color: #d4ba83;
+
+    font-family: Georgia, serif;
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    line-height: 1.1;
+
+    opacity: 0.65;
+
+}
+
+
+/* ==========================================
+   RETENTION PROGRESS BAR
+========================================== */
+
+.retention-progress-track {
+
+    width: 100%;
+    max-width: 420px;
+
+    height: 5px;
+
+    margin: 30px auto 22px;
+
+    background: #343d4b;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.retention-progress-bar {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: #d4ba83;
+
+    border-radius: 10px;
+
+    transition: width 0.5s linear;
+
+}
+
+
+/* ==========================================
+   SESSION AVAILABILITY
+========================================== */
+
+.retention-date {
+
+    color: #f4efe4;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    line-height: 1.8;
+
+    margin: 0 0 12px;
+
+}
+
+.retention-note {
+
+    max-width: 380px;
+
+    margin: 0 auto 24px;
+
+    color: #b6bdca;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================
+   ACTIVE SESSION BUTTON
+========================================== */
+
+.retention-countdown .retention-button {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    min-height: 56px;
+
+    padding: 16px 20px;
+
+    margin: 20px auto 0;
+
+    background: #d4ba83;
+
+    color: #19212f;
+
+    border: 1px solid #d4ba83;
+    border-radius: 6px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+
+    touch-action: manipulation;
+
+    transition:
+
+        background-color 0.2s ease,
+
+        transform 0.15s ease;
+
+}
+
+.retention-countdown .retention-button:hover {
+
+    background: #e5cfa0;
+
+}
+
+.retention-countdown .retention-button:active {
+
+    transform: scale(0.985);
+
+}
+
+.retention-countdown .retention-button:focus-visible {
+
+    outline: 2px solid #d4ba83;
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   SESSION INFORMATION MESSAGE
+========================================== */
+
+.retention-message {
+
+    margin: 18px 0 0;
+
+    padding: 16px 18px;
+
+    background: rgba(212, 186, 131, 0.06);
+
+    border: 1px solid rgba(212, 186, 131, 0.3);
+
+    border-radius: 6px;
+
+    color: #d4ba83;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+    text-align: center;
+
+}
+
+.retention-message[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* ==========================================
+   DAY 2 AVAILABLE STATE
+========================================== */
+
+.retention-countdown.retention-ready {
+
+    border-color: rgba(158, 181, 163, 0.5);
+
+}
+
+.retention-ready .retention-clock {
+
+    display: none;
+
+}
+
+.retention-ready .retention-progress-track {
+
+    display: none;
+
+}
+
+.retention-ready .retention-date {
+
+    color: #9eb5a3;
+
+    font-size: 16px;
+
+    margin: 20px auto;
+
+}
+
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (min-width: 601px) and (max-width: 1100px) {
+
+    .retention-countdown {
+
+        max-width: 560px;
+
+        padding: 36px 28px;
+
+    }
+
+    .retention-unit strong {
+
+        font-size: 60px;
+
+    }
+
+    .retention-countdown .retention-button {
+
+        min-height: 60px;
+
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .retention-countdown {
+
+        margin: 24px auto;
+
+        padding: 26px 16px;
+
+    }
+
+    .retention-countdown h2 {
+
+        font-size: 22px;
+
+    }
+
+    .retention-clock {
+
+        gap: 5px;
+
+    }
+
+    .retention-unit strong {
+
+        font-size: clamp(28px, 10vw, 46px);
+
+    }
+
+    .retention-unit span {
+
+        font-size: 9px;
+
+        letter-spacing: 0.5px;
+
+    }
+
+    .retention-separator {
+
+        font-size: 30px;
+
+    }
+
+    .retention-date {
+
+        font-size: 13px;
+
+    }
+
+    .retention-note {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .retention-countdown * {
+
+        transition: none !important;
+
+    }
+
+}
+
+
+/* ==========================================
+   END OF RETENTION COUNTDOWN STYLES
+========================================== */

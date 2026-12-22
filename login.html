@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#19212f">
+
+    <title>Group B | Participant Access</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            Group B
+        </a>
+
+        <span class="nav-label">
+            Participant Access
+        </span>
+
+    </header>
+
+
+    <main class="login-container">
+
+        <!-- Participant Login -->
+
+        <section id="login-section" class="login-card">
+
+            <p class="eyebrow">
+                VISUAL INFORMATION ENGINEERING
+            </p>
+
+            <h1>Welcome Back</h1>
+
+            <p class="login-description">
+                Enter your assigned participant ID
+                to access your experiment.
+            </p>
+
+            <form id="login-form">
+
+                <div class="form-group">
+
+                    <label for="participant-id">
+                        Participant ID
+                    </label>
+
+                    <input type="text" id="participant-id" name="participantID" placeholder="e.g. P001" maxlength="4"
+                        autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+
+                </div>
+
+                <p id="login-error" class="error-message" role="alert" aria-live="polite">
+                </p>
+
+                <button type="submit" id="login-button" class="primary-button">
+                    Continue
+                </button>
+
+            </form>
+
+            <div class="login-divider"></div>
+
+            <p class="registration-note">
+                Participating for the first time?
+            </p>
+
+            <a href="questionnaire.html" class="secondary-button">
+                Complete Pre-Experiment Questionnaire
+            </a>
+
+            <a href="index.html" class="back-link">
+                Return to Home
+            </a>
+
+        </section>
+
+
+        <!-- Participant Session Status -->
+
+        <section id="status-section" class="login-card status-card" hidden>
+
+            <p class="eyebrow">
+                PARTICIPANT ACCESS
+            </p>
+
+            <h1 id="status-title">
+                Welcome Back
+            </h1>
+
+            <p id="status-description" class="login-description">
+                Your experiment status is shown below.
+            </p>
+
+
+            <!-- Participant Information -->
+
+            <div class="participant-information">
+
+                <div class="information-item">
+
+                    <span>Participant ID</span>
+
+                    <strong id="status-participant-id">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="information-item">
+
+                    <span>Current Stage</span>
+
+                    <strong id="status-stage">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Session Progress -->
+
+            <div id="session-progress" class="session-progress" hidden>
+
+                <div id="day1-progress" class="session-step">
+
+                    <span class="step-indicator">
+                        1
+                    </span>
+
+                    <div class="step-content">
+
+                        <strong>Day 1</strong>
+
+                        <span>
+                            Immediate Reconstruction
+                        </span>
+
+                    </div>
+
+                    <span id="day1-progress-status" class="step-status">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div id="day2-progress" class="session-step">
+
+                    <span class="step-indicator">
+                        2
+                    </span>
+
+                    <div class="step-content">
+
+                        <strong>Day 2</strong>
+
+                        <span>
+                            Delayed Reconstruction
+                        </span>
+
+                    </div>
+
+                    <span id="day2-progress-status" class="step-status">
+                        Pending
+                    </span>
+
+                </div>
+
+                <div class="step-connector"></div>
+
+                <div id="survey-progress" class="session-step">
+
+                    <span class="step-indicator">
+                        3
+                    </span>
+
+                    <div class="step-content">
+
+                        <strong>Final Questionnaire</strong>
+
+                        <span>
+                            Post-Experiment Survey
+                        </span>
+
+                    </div>
+
+                    <span id="survey-progress-status" class="step-status">
+                        Pending
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Day 2 Countdown -->
+
+            <section id="countdown-section" class="countdown-section" aria-labelledby="countdown-heading" hidden>
+
+                <p class="countdown-eyebrow">
+                    NEXT SESSION
+                </p>
+
+                <h2 id="countdown-heading">
+                    Your Next Session Begins In
+                </h2>
+
+                <div class="countdown-grid" role="timer" aria-label="Time remaining until Day 2">
+
+                    <div class="countdown-unit">
+
+                        <strong id="countdown-hours">
+                            00
+                        </strong>
+
+                        <span>Hours</span>
+
+                    </div>
+
+                    <span class="countdown-separator">
+                        :
+                    </span>
+
+                    <div class="countdown-unit">
+
+                        <strong id="countdown-minutes">
+                            00
+                        </strong>
+
+                        <span>Minutes</span>
+
+                    </div>
+
+                    <span class="countdown-separator">
+                        :
+                    </span>
+
+                    <div class="countdown-unit">
+
+                        <strong id="countdown-seconds">
+                            00
+                        </strong>
+
+                        <span>Seconds</span>
+
+                    </div>
+
+                </div>
+
+                <div class="countdown-progress-track">
+
+                    <div id="countdown-progress-bar" class="countdown-progress-bar">
+                    </div>
+
+                </div>
+
+                <p class="countdown-availability">
+
+                    Available from
+
+                    <strong id="next-session-date">
+                        —
+                    </strong>
+
+                </p>
+
+                <p class="countdown-note">
+                    Please return at the session time
+                    arranged with the researcher.
+                </p>
+
+            </section>
+
+
+            <!-- Session Information -->
+
+            <div id="session-information" class="session-information" hidden>
+
+                <p id="session-information-text"></p>
+
+            </div>
+
+
+            <!-- Additional Status Message -->
+
+            <p id="session-action-message" class="session-action-message" role="status" aria-live="polite" hidden>
+            </p>
+
+
+            <!-- Error Message -->
+
+            <p id="status-error" class="error-message" role="alert" aria-live="polite">
+            </p>
+
+
+            <!-- Session Access Button -->
+
+            <button type="button" id="continue-button" class="primary-button session-button">
+                Continue to Experiment
+            </button>
+
+
+            <!-- Change Participant -->
+
+            <button type="button" id="change-participant-button" class="secondary-button">
+                Use a Different Participant ID
+            </button>
+
+            <a href="index.html" class="back-link">
+                Return to Home
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <p>
+            Group B — Visual Information Engineering
+        </p>
+
+        <p>
+            Constellation Recognition and Reconstruction Study
+        </p>
+
+    </footer>
+
+
+    <script src="Js/login.js"></script>
+
+</body>
+
+</html>

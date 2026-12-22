@@ -7,7 +7,9 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Experiment Data | Group B</title>
+    <meta name="theme-color" content="#19212f">
+
+    <title>Group B | Researcher Dashboard</title>
 
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="export.css">
@@ -18,153 +20,461 @@
 
     <header class="navbar">
 
-        <span class="logo">GROUP B</span>
+        <a href="index.html" class="logo">
+            Group B
+        </a>
 
         <span class="nav-label">
-            Researcher Access
+            Researcher Dashboard
         </span>
 
     </header>
 
 
-    <main class="export-container">
-
-        <h1>Experiment Data</h1>
-
-        <p class="export-description">
-            Manage and export collected participant responses.
-        </p>
+    <main class="dashboard-container">
 
 
-        <!-- Statistics -->
+        <!-- Dashboard Heading -->
 
-        <div class="statistics-grid">
+        <div class="dashboard-heading">
 
-            <div class="statistics-card">
+            <div>
 
-                <span>Recorded Sessions</span>
+                <p class="eyebrow">
+                    VISUAL INFORMATION ENGINEERING
+                </p>
 
-                <strong id="total-participants">0</strong>
+                <h1>Researcher Dashboard</h1>
 
-            </div>
-
-            <div class="statistics-card">
-
-                <span>Completed Experiments</span>
-
-                <strong id="completed-participants">0</strong>
+                <p class="dashboard-description">
+                    Monitor participant progress, experimental
+                    allocation and reconstruction performance.
+                </p>
 
             </div>
 
-            <div class="statistics-card">
+            <button type="button" id="refresh-data" class="secondary-button">
 
-                <span>With Reference</span>
+                Refresh Data
 
-                <strong id="wr-count">0</strong>
-
-            </div>
-
-            <div class="statistics-card">
-
-                <span>No Reference</span>
-
-                <strong id="nr-count">0</strong>
-
-            </div>
+            </button>
 
         </div>
 
 
-        <!-- Export Options -->
+        <!-- =================================
+             EXPERIMENT OVERVIEW
+        ================================== -->
 
-        <section class="export-card">
+        <section class="dashboard-section">
 
-            <h2>Export Data</h2>
+            <div class="section-heading">
 
+                <h2>Experiment Overview</h2>
 
-            <div class="export-option">
-
-                <div>
-
-                    <h3>Participant Summary</h3>
-
-                    <p>
-                        Questionnaire, scores and survey answers.
-                    </p>
-
-                </div>
-
-                <button type="button" id="export-summary" class="primary-button">
-
-                    Export CSV
-
-                </button>
+                <span class="section-note">
+                    Local experiment records
+                </span>
 
             </div>
 
+            <div class="statistics-grid">
 
-            <div class="export-option">
+                <div class="stat-card">
 
-                <div>
+                    <p>Registered Participants</p>
 
-                    <h3>Detailed Results</h3>
+                    <strong id="total-participants">
+                        0
+                    </strong>
 
-                    <p>
-                        Individual constellation performance.
-                    </p>
-
-                </div>
-
-                <button type="button" id="export-details" class="primary-button">
-
-                    Export CSV
-
-                </button>
-
-            </div>
-
-
-            <div class="export-option">
-
-                <div>
-
-                    <h3>Full Data Backup</h3>
-
-                    <p>
-                        Complete raw data in JSON format.
-                    </p>
+                    <span>Completed registration</span>
 
                 </div>
 
-                <button type="button" id="export-backup" class="primary-button">
+                <div class="stat-card">
 
-                    Export JSON
+                    <p>Day 1 Completed</p>
 
-                </button>
+                    <strong id="day1-completed">
+                        0
+                    </strong>
+
+                    <span>Immediate reconstruction</span>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Day 2 Completed</p>
+
+                    <strong id="day2-completed">
+                        0
+                    </strong>
+
+                    <span>Delayed reconstruction</span>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Fully Completed</p>
+
+                    <strong id="completed-participants">
+                        0
+                    </strong>
+
+                    <span>Including final questionnaire</span>
+
+                </div>
 
             </div>
 
         </section>
 
 
-        <!-- Participant Records -->
+        <!-- =================================
+             EXPERIMENTAL ALLOCATION
+        ================================== -->
 
-        <section class="export-card">
+        <section class="dashboard-section">
 
-            <div class="records-header">
+            <div class="section-heading">
+
+                <h2>Experimental Allocation</h2>
+
+                <span class="section-note">
+                    Balanced block randomization
+                </span>
+
+            </div>
+
+            <div class="allocation-overview">
+
+
+                <!-- With Reference -->
+
+                <div class="allocation-group">
+
+                    <div class="allocation-heading">
+
+                        <div>
+
+                            <span class="condition-label">
+                                WR
+                            </span>
+
+                            <h3>With Reference</h3>
+
+                        </div>
+
+                        <strong id="wr-count">0</strong>
+
+                    </div>
+
+
+                    <div class="allocation-item">
+
+                        <div class="allocation-label">
+
+                            <span>Dataset 6A</span>
+
+                            <strong id="wr-6a-count">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="allocation-track">
+
+                            <div id="wr-6a-bar" class="allocation-bar wr-bar">
+                            </div>
+
+                        </div>
+
+                        <p class="allocation-detail">
+
+                            Completed:
+                            <span id="wr-6a-completed">0</span>
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="allocation-item">
+
+                        <div class="allocation-label">
+
+                            <span>Dataset 6B</span>
+
+                            <strong id="wr-6b-count">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="allocation-track">
+
+                            <div id="wr-6b-bar" class="allocation-bar wr-bar">
+                            </div>
+
+                        </div>
+
+                        <p class="allocation-detail">
+
+                            Completed:
+                            <span id="wr-6b-completed">0</span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Without Reference -->
+
+                <div class="allocation-group">
+
+                    <div class="allocation-heading">
+
+                        <div>
+
+                            <span class="condition-label">
+                                NR
+                            </span>
+
+                            <h3>Without Reference</h3>
+
+                        </div>
+
+                        <strong id="nr-count">0</strong>
+
+                    </div>
+
+
+                    <div class="allocation-item">
+
+                        <div class="allocation-label">
+
+                            <span>Dataset 6A</span>
+
+                            <strong id="nr-6a-count">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="allocation-track">
+
+                            <div id="nr-6a-bar" class="allocation-bar nr-bar">
+                            </div>
+
+                        </div>
+
+                        <p class="allocation-detail">
+
+                            Completed:
+                            <span id="nr-6a-completed">0</span>
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="allocation-item">
+
+                        <div class="allocation-label">
+
+                            <span>Dataset 6B</span>
+
+                            <strong id="nr-6b-count">
+                                0
+                            </strong>
+
+                        </div>
+
+                        <div class="allocation-track">
+
+                            <div id="nr-6b-bar" class="allocation-bar nr-bar">
+                            </div>
+
+                        </div>
+
+                        <p class="allocation-detail">
+
+                            Completed:
+                            <span id="nr-6b-completed">0</span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="allocation-status" class="allocation-status" role="status">
+            </p>
+
+        </section>
+
+
+        <!-- =================================
+             PARTICIPANT RECORDS
+        ================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
 
                 <h2>Participant Records</h2>
 
-                <button type="button" id="refresh-data" class="secondary-button">
-
-                    Refresh
-
-                </button>
+                <span class="section-note">
+                    Registration and session progress
+                </span>
 
             </div>
 
 
-            <div class="table-wrapper">
+            <!-- Search and Filters -->
+
+            <div class="table-controls">
+
+                <div class="filter-field">
+
+                    <label for="participant-search">
+                        Participant ID
+                    </label>
+
+                    <input type="search" id="participant-search" placeholder="Search participant..." autocomplete="off">
+
+                </div>
+
+                <div class="filter-field">
+
+                    <label for="condition-filter">
+                        Condition
+                    </label>
+
+                    <select id="condition-filter">
+
+                        <option value="all">
+                            All Conditions
+                        </option>
+
+                        <option value="WR">
+                            With Reference
+                        </option>
+
+                        <option value="NR">
+                            Without Reference
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-field">
+
+                    <label for="dataset-filter">
+                        Dataset
+                    </label>
+
+                    <select id="dataset-filter">
+
+                        <option value="all">All Datasets</option>
+                        <option value="6A">6A</option>
+                        <option value="6B">6B</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-field">
+
+                    <label for="status-filter">
+                        Status
+                    </label>
+
+                    <select id="status-filter">
+
+                        <option value="all">
+                            All Statuses
+                        </option>
+
+                        <option value="registered">
+                            Registered
+                        </option>
+
+                        <option value="day1">
+                            Day 1 In Progress
+                        </option>
+
+                        <option value="waiting">
+                            Waiting Period
+                        </option>
+
+                        <option value="day2-ready">
+                            Day 2 Ready
+                        </option>
+
+                        <option value="day2">
+                            Day 2 In Progress
+                        </option>
+
+                        <option value="survey">
+                            Survey Pending
+                        </option>
+
+                        <option value="complete">
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW: Selection Controls -->
+
+            <div class="selection-toolbar">
+
+                <div class="selection-information">
+
+                    <strong id="selected-count">
+                        0
+                    </strong>
+
+                    <span>participants selected</span>
+
+                </div>
+
+                <div class="selection-actions">
+
+                    <button type="button" id="clear-selection" class="secondary-button" disabled>
+
+                        Clear Selection
+
+                    </button>
+
+                    <button type="button" id="delete-selected" class="danger-button" disabled>
+
+                        Delete Selected
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Participant Table -->
+
+            <div class="table-container">
 
                 <table class="participant-table">
 
@@ -172,57 +482,655 @@
 
                         <tr>
 
-                            <th>Participant</th>
+                            <th class="selection-column" scope="col">
 
-                            <th>Condition</th>
+                                <input type="checkbox" id="select-all-participants" class="participant-checkbox"
+                                    aria-label="Select all visible participants">
 
-                            <th>Dataset</th>
+                            </th>
 
-                            <th>Familiarity</th>
+                            <th scope="col">Participant ID</th>
 
-                            <th>Immediate</th>
+                            <th scope="col">Age</th>
 
-                            <th>Delayed</th>
+                            <th scope="col">Condition</th>
 
-                            <th>Status</th>
+                            <th scope="col">Dataset</th>
+
+                            <th scope="col">
+                                Familiarity G/W/C
+                            </th>
+
+                            <th scope="col">Day 1 F1</th>
+
+                            <th scope="col">Day 2 F1</th>
+
+                            <th scope="col">
+                                Retention Interval
+                            </th>
+
+                            <th scope="col">Status</th>
 
                         </tr>
 
                     </thead>
 
                     <tbody id="participant-records">
+
+                        <tr>
+
+                            <td colspan="10">
+
+                                No participant records available.
+
+                            </td>
+
+                        </tr>
+
                     </tbody>
 
                 </table>
 
             </div>
 
+            <p class="table-note">
+
+                Familiarity ratings: General / Western /
+                Chinese, measured on a scale of 1–5.
+
+            </p>
+
+            <p id="participant-table-count" class="table-note">
+            </p>
+
+            <p id="deletion-message" class="deletion-message" role="status" aria-live="polite">
+            </p>
+
         </section>
 
 
-        <!-- Data Management -->
+        <!-- =================================
+             PRELIMINARY PERFORMANCE ANALYSIS
+        ================================== -->
 
-        <section class="export-card">
+        <section class="dashboard-section">
 
-            <h2>Data Management</h2>
+            <div class="section-heading">
 
-            <div class="export-option">
+                <h2>Preliminary Performance Analysis</h2>
 
-                <div>
+            </div>
 
-                    <h3>Reset Test Data</h3>
+            <p class="section-description">
+
+                Comparisons include eligible participants
+                who have completed both reconstruction sessions.
+                These results are descriptive and do not
+                establish statistical significance.
+
+            </p>
+
+
+            <!-- Research Question 1 -->
+
+            <div class="analysis-card">
+
+                <div class="analysis-heading">
+
+                    <p class="eyebrow">
+                        RESEARCH QUESTION 1
+                    </p>
+
+                    <h3>Immediate Reconstruction Accuracy</h3>
 
                     <p>
-                        Permanently remove all locally stored
-                        participant responses and experimental
-                        results.
+
+                        Mean Day 1 F1 score by
+                        experimental condition.
+
                     </p>
 
                 </div>
 
-                <button type="button" id="reset-data" class="danger-button">
+                <div class="comparison-row">
 
-                    Reset Data
+                    <span>WR</span>
+
+                    <div class="comparison-track">
+
+                        <div id="immediate-wr-bar" class="comparison-bar wr-bar">
+                        </div>
+
+                    </div>
+
+                    <strong id="immediate-wr-value">—</strong>
+
+                </div>
+
+                <div class="comparison-row">
+
+                    <span>NR</span>
+
+                    <div class="comparison-track">
+
+                        <div id="immediate-nr-bar" class="comparison-bar nr-bar">
+                        </div>
+
+                    </div>
+
+                    <strong id="immediate-nr-value">—</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Research Question 2 -->
+
+            <div class="analysis-card">
+
+                <div class="analysis-heading">
+
+                    <p class="eyebrow">
+                        RESEARCH QUESTION 2
+                    </p>
+
+                    <h3>Delayed Reconstruction Accuracy</h3>
+
+                    <p>
+
+                        Mean Day 2 F1 score and
+                        change in reconstruction accuracy.
+
+                    </p>
+
+                </div>
+
+                <div class="comparison-row">
+
+                    <span>WR</span>
+
+                    <div class="comparison-track">
+
+                        <div id="delayed-wr-bar" class="comparison-bar wr-bar">
+                        </div>
+
+                    </div>
+
+                    <strong id="delayed-wr-value">—</strong>
+
+                </div>
+
+                <div class="comparison-row">
+
+                    <span>NR</span>
+
+                    <div class="comparison-track">
+
+                        <div id="delayed-nr-bar" class="comparison-bar nr-bar">
+                        </div>
+
+                    </div>
+
+                    <strong id="delayed-nr-value">—</strong>
+
+                </div>
+
+                <div class="retention-summary">
+
+                    <div>
+
+                        <span>WR Score Change</span>
+
+                        <strong id="wr-score-change">—</strong>
+
+                    </div>
+
+                    <div>
+
+                        <span>NR Score Change</span>
+
+                        <strong id="nr-score-change">—</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Research Question 3 -->
+
+            <div class="analysis-card">
+
+                <div class="analysis-heading">
+
+                    <p class="eyebrow">
+                        RESEARCH QUESTION 3
+                    </p>
+
+                    <h3>Reconstruction Efficiency</h3>
+
+                    <p>
+
+                        Active reconstruction time
+                        and task revisits.
+
+                    </p>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="analysis-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Measurement</th>
+                                <th>WR</th>
+                                <th>NR</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>Day 1 Mean Time (s)</td>
+
+                                <td id="wr-immediate-time">—</td>
+
+                                <td id="nr-immediate-time">—</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Day 2 Mean Time (s)</td>
+
+                                <td id="wr-delayed-time">—</td>
+
+                                <td id="nr-delayed-time">—</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Day 1 Mean Revisits</td>
+
+                                <td id="wr-immediate-revisits">—</td>
+
+                                <td id="nr-immediate-revisits">—</td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Day 2 Mean Revisits</td>
+
+                                <td id="wr-delayed-revisits">—</td>
+
+                                <td id="nr-delayed-revisits">—</td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="table-note">
+
+                    Time represents mean active
+                    reconstruction time per constellation.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             GROUP STATISTICS
+        ================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>Group Statistics</h2>
+
+                <span class="section-note">
+                    Participant-level measurements
+                </span>
+
+            </div>
+
+            <div class="table-container">
+
+                <table class="analysis-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Measurement</th>
+                            <th>WR</th>
+                            <th>NR</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="group-statistics">
+
+                        <tr>
+
+                            <td colspan="3">
+
+                                Insufficient completed records.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="table-note">
+
+                Each participant is treated as one
+                independent observational unit.
+
+            </p>
+
+        </section>
+
+
+        <!-- =================================
+             RESEARCH DATA EXPORT
+        ================================== -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+
+                <h2>Research Data Export</h2>
+
+                <span class="section-note">
+                    Excel, CSV and JSON
+                </span>
+
+            </div>
+
+            <p class="section-description">
+
+                Export the current experimental records
+                for statistical analysis and research documentation.
+
+            </p>
+
+            <div class="export-grid">
+
+
+                <!-- Complete Excel Workbook -->
+
+                <div class="export-card featured-export">
+
+                    <span class="file-type">XLSX</span>
+
+                    <h3>Complete Research Workbook</h3>
+
+                    <p>
+
+                        All research variables organized
+                        into six Excel worksheets.
+
+                    </p>
+
+                    <ul class="export-contents">
+
+                        <li>Participant Information</li>
+                        <li>Task Results</li>
+                        <li>Participant Performance</li>
+                        <li>Final Survey</li>
+                        <li>Group Analysis</li>
+                        <li>Data Dictionary</li>
+
+                    </ul>
+
+                    <button type="button" id="export-workbook" class="primary-button" disabled>
+
+                        Download Excel Workbook
+
+                    </button>
+
+                </div>
+
+
+                <!-- Participant Information -->
+
+                <div class="export-card">
+
+                    <span class="file-type">CSV</span>
+
+                    <h3>Participant Information</h3>
+
+                    <p>
+
+                        Demographics, visual characteristics,
+                        constellation familiarity, previous
+                        experience and experimental allocation.
+
+                    </p>
+
+                    <button type="button" id="export-participants" class="secondary-button" disabled>
+
+                        Export Participants
+
+                    </button>
+
+                </div>
+
+
+                <!-- Task Results -->
+
+                <div class="export-card">
+
+                    <span class="file-type">CSV</span>
+
+                    <h3>Detailed Task Results</h3>
+
+                    <p>
+
+                        Individual constellation scores,
+                        connections, precision, recall,
+                        reconstruction time and revisits.
+
+                    </p>
+
+                    <button type="button" id="export-details" class="secondary-button" disabled>
+
+                        Export Task Results
+
+                    </button>
+
+                </div>
+
+
+                <!-- Performance Summary -->
+
+                <div class="export-card">
+
+                    <span class="file-type">CSV</span>
+
+                    <h3>Participant Performance</h3>
+
+                    <p>
+
+                        Immediate and delayed accuracy,
+                        retention intervals, name recall
+                        and performance changes.
+
+                    </p>
+
+                    <button type="button" id="export-summary" class="secondary-button" disabled>
+
+                        Export Performance
+
+                    </button>
+
+                </div>
+
+
+                <!-- Final Survey -->
+
+                <div class="export-card">
+
+                    <span class="file-type">CSV</span>
+
+                    <h3>Final Survey Responses</h3>
+
+                    <p>
+
+                        Post-experiment questionnaire
+                        answers and participant comments.
+
+                    </p>
+
+                    <button type="button" id="export-survey" class="secondary-button" disabled>
+
+                        Export Survey
+
+                    </button>
+
+                </div>
+
+
+                <!-- Group Analysis -->
+
+                <div class="export-card">
+
+                    <span class="file-type">CSV</span>
+
+                    <h3>Group Analysis</h3>
+
+                    <p>
+
+                        Descriptive statistics and
+                        comparisons between conditions
+                        and datasets.
+
+                    </p>
+
+                    <button type="button" id="export-analysis" class="secondary-button" disabled>
+
+                        Export Group Analysis
+
+                    </button>
+
+                </div>
+
+
+                <!-- Data Dictionary -->
+
+                <div class="export-card">
+
+                    <span class="file-type">CSV</span>
+
+                    <h3>Data Dictionary</h3>
+
+                    <p>
+
+                        Variable definitions,
+                        measurement units and
+                        interpretation guidelines.
+
+                    </p>
+
+                    <button type="button" id="export-dictionary" class="secondary-button" disabled>
+
+                        Export Data Dictionary
+
+                    </button>
+
+                </div>
+
+
+                <!-- JSON Backup -->
+
+                <div class="export-card">
+
+                    <span class="file-type">JSON</span>
+
+                    <h3>Complete Data Backup</h3>
+
+                    <p>
+
+                        Raw registration records,
+                        saved experiment states and
+                        questionnaire responses.
+
+                    </p>
+
+                    <button type="button" id="export-backup" class="secondary-button" disabled>
+
+                        Download JSON Backup
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p id="export-message" class="export-message" role="status" aria-live="polite">
+            </p>
+
+        </section>
+
+
+        <!-- =================================
+             ALTERNATIVE EXPORT METHOD
+        ================================== -->
+
+        <section id="export-fallback" class="dashboard-section" hidden>
+
+            <div class="section-heading">
+
+                <h2>Alternative Export</h2>
+
+            </div>
+
+            <p class="section-description">
+
+                If the download is unavailable,
+                copy the generated data below.
+
+            </p>
+
+            <textarea id="export-fallback-content" rows="10" readonly>
+            </textarea>
+
+            <div class="fallback-controls">
+
+                <button type="button" id="copy-export" class="secondary-button">
+
+                    Copy Data
+
+                </button>
+
+                <button type="button" id="close-fallback" class="secondary-button">
+
+                    Close
 
                 </button>
 
@@ -231,33 +1139,179 @@
         </section>
 
 
-        <!-- Status Message -->
+        <!-- =================================
+             DATA MANAGEMENT
+        ================================== -->
 
-        <p id="export-message" role="status" aria-live="polite"></p>
+        <section class="dashboard-section danger-section">
 
+            <div class="section-heading">
 
-        <p class="storage-note">
+                <h2>Data Management</h2>
 
-            Data is stored locally on this device.
-            Export a backup regularly.
+            </div>
 
-        </p>
+            <p>
 
+                To remove specific participant records,
+                use the selection controls in the
+                Participant Records table.
 
-        <a href="index.html" class="primary-button">
+            </p>
 
-            Return to Homepage
+            <p>
 
-        </a>
+                Resetting the experiment permanently removes
+                all locally stored participant registrations,
+                reconstruction results and survey responses.
+
+            </p>
+
+            <button type="button" id="reset-data" class="danger-button">
+
+                Reset All Experiment Data
+
+            </button>
+
+            <p class="danger-note">
+
+                Export a complete backup before deleting
+                or resetting research data.
+
+            </p>
+
+        </section>
 
     </main>
 
 
+    <!-- =====================================
+         NEW: SELECTIVE DELETION CONFIRMATION
+    ====================================== -->
+
+    <dialog id="delete-confirmation" class="delete-dialog" aria-labelledby="delete-dialog-title"
+        aria-describedby="delete-dialog-description">
+
+        <div class="delete-dialog-content">
+
+            <p class="eyebrow">
+                DATA MANAGEMENT
+            </p>
+
+            <h2 id="delete-dialog-title">
+
+                Delete Participant Records?
+
+            </h2>
+
+            <p id="delete-dialog-description">
+
+                The selected participant records and
+                all associated experimental data
+                will be permanently deleted.
+
+            </p>
+
+
+            <!-- Selected Participant IDs -->
+
+            <div class="delete-participant-summary">
+
+                <span>Selected participants</span>
+
+                <strong id="delete-participant-count">
+                    0
+                </strong>
+
+            </div>
+
+            <div id="delete-participant-list" class="delete-participant-list">
+            </div>
+
+
+            <!-- Deletion Scope -->
+
+            <div class="delete-warning">
+
+                <p>The following data will be removed:</p>
+
+                <ul>
+
+                    <li>Participant registration</li>
+
+                    <li>Pre-experiment questionnaire</li>
+
+                    <li>Experimental allocation</li>
+
+                    <li>Saved drawings and session progress</li>
+
+                    <li>Day 1 and Day 2 results</li>
+
+                    <li>Final survey responses</li>
+
+                </ul>
+
+                <p>
+
+                    All unselected participant records
+                    will remain unchanged.
+
+                </p>
+
+            </div>
+
+
+            <!-- Explicit Confirmation -->
+
+            <div class="delete-confirmation-field">
+
+                <label for="delete-confirmation-input">
+
+                    Type DELETE to confirm.
+
+                </label>
+
+                <input type="text" id="delete-confirmation-input" placeholder="DELETE" autocomplete="off"
+                    autocapitalize="characters" spellcheck="false">
+
+            </div>
+
+            <p id="delete-confirmation-error" class="error-message" role="alert">
+            </p>
+
+
+            <!-- Dialog Actions -->
+
+            <div class="delete-dialog-actions">
+
+                <button type="button" id="cancel-deletion" class="secondary-button">
+
+                    Cancel
+
+                </button>
+
+                <button type="button" id="confirm-deletion" class="danger-button" disabled>
+
+                    Permanently Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
     <footer class="footer">
 
-        <p>Group B · Visual Information Engineering</p>
+        <p>
+            Group B — Visual Information Engineering
+        </p>
 
-        <p>Ritsumeikan University · ISSE</p>
+        <p>
+            Constellation Recognition and Reconstruction Study
+        </p>
 
     </footer>
 

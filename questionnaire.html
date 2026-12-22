@@ -7,10 +7,11 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Questionnaire | Group B</title>
+    <meta name="theme-color" content="#19212f">
+
+    <title>Group B | Pre-Experiment Questionnaire</title>
 
     <link rel="stylesheet" href="style.css">
-
     <link rel="stylesheet" href="questionnaire.css">
 
 </head>
@@ -19,12 +20,12 @@
 
     <header class="navbar">
 
-        <span class="logo">
-            GROUP B
-        </span>
+        <a href="index.html" class="logo">
+            Group B
+        </a>
 
         <span class="nav-label">
-            Visual Information Engineering
+            Participant Registration
         </span>
 
     </header>
@@ -32,135 +33,665 @@
 
     <main class="questionnaire-container">
 
-        <div class="questionnaire-meta">
+        <div class="questionnaire-heading">
 
-            <span id="participant-display"></span>
+            <p class="eyebrow">
+                PRE-EXPERIMENT QUESTIONNAIRE
+            </p>
 
-            <span>Initial Questionnaire</span>
+            <h1>Before We Begin</h1>
+
+            <p>
+                Please answer the following questions based
+                on your personal experience.
+            </p>
+
+            <p class="confidentiality-note">
+                Your responses will be associated with a
+                participant ID rather than your name.
+                Individual responses will be kept confidential
+                and used for research purposes.
+            </p>
 
         </div>
 
 
-        <h1>Questionnaire</h1>
-
-        <p class="questionnaire-description">
-
-            Please answer based on your previous
-            knowledge and experience.
-
-        </p>
-
-
         <form id="questionnaire-form">
+
+
+            <!-- PARTICIPANT INFORMATION -->
 
             <section class="questionnaire-card">
 
-                <h2>
-                    How familiar are you with
-                    constellations?
-                </h2>
+                <h2>Participant Information</h2>
 
-                <p class="rating-instruction">
-                    Select a rating from 1 to 10.
-                </p>
+                <div class="question-group">
 
+                    <label for="participant-id">
+                        Participant ID
+                    </label>
 
-                <div class="star-rating" id="star-rating" role="group" aria-label="Familiarity rating">
-
-                    <button type="button" data-value="1">
-                        <span class="star">☆</span>
-                        <span class="star-number">1</span>
-                    </button>
-
-                    <button type="button" data-value="2">
-                        <span class="star">☆</span>
-                        <span class="star-number">2</span>
-                    </button>
-
-                    <button type="button" data-value="3">
-                        <span class="star">☆</span>
-                        <span class="star-number">3</span>
-                    </button>
-
-                    <button type="button" data-value="4">
-                        <span class="star">☆</span>
-                        <span class="star-number">4</span>
-                    </button>
-
-                    <button type="button" data-value="5">
-                        <span class="star">☆</span>
-                        <span class="star-number">5</span>
-                    </button>
-
-                    <button type="button" data-value="6">
-                        <span class="star">☆</span>
-                        <span class="star-number">6</span>
-                    </button>
-
-                    <button type="button" data-value="7">
-                        <span class="star">☆</span>
-                        <span class="star-number">7</span>
-                    </button>
-
-                    <button type="button" data-value="8">
-                        <span class="star">☆</span>
-                        <span class="star-number">8</span>
-                    </button>
-
-                    <button type="button" data-value="9">
-                        <span class="star">☆</span>
-                        <span class="star-number">9</span>
-                    </button>
-
-                    <button type="button" data-value="10">
-                        <span class="star">☆</span>
-                        <span class="star-number">10</span>
-                    </button>
+                    <input type="text" id="participant-id" name="participantID" placeholder="e.g. P001" maxlength="4"
+                        autocomplete="off" autocapitalize="characters" spellcheck="false" required>
 
                 </div>
 
 
-                <div class="rating-labels">
+                <div class="question-group">
 
-                    <span>Not at all familiar</span>
+                    <label for="age">Age</label>
 
-                    <span>Extremely familiar</span>
+                    <input type="number" id="age" name="age" placeholder="Enter your age" min="18" max="120" step="1"
+                        required>
 
                 </div>
 
 
-                <div id="rating-result" class="rating-result" aria-live="polite">
 
-                    — / 10
+                <fieldset class="question-group">
+
+                    <legend>Gender</legend>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="Male" required>
+                            <span>Male</span>
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="Female" required>
+                            <span>Female</span>
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <div class="question-group">
+
+                    <label for="major">
+                        Field of study
+                    </label>
+
+                    <input type="text" id="major" name="major" placeholder="Enter your major" maxlength="120" required>
+
+                </div>
+
+
+                <div class="question-group">
+
+                    <label for="year">
+                        Academic year
+                    </label>
+
+                    <select id="year" name="year" required>
+
+                        <option value="">
+                            Select your academic year
+                        </option>
+
+                        <option value="1">1st year</option>
+                        <option value="2">2nd year</option>
+                        <option value="3">3rd year</option>
+                        <option value="4">4th year</option>
+                        <option value="graduate">Graduate</option>
+                        <option value="other">Other</option>
+
+                    </select>
 
                 </div>
 
             </section>
 
 
-            <p id="questionnaire-error" class="questionnaire-error" role="alert"></p>
+            <!-- VISUAL CHARACTERISTICS -->
+
+            <section class="questionnaire-card">
+
+                <h2>Visual Characteristics</h2>
 
 
-            <div class="questionnaire-actions">
+                <fieldset class="question-group">
 
-                <button type="submit" id="continue-button" class="primary-button" disabled>
+                    <legend>
+                        How would you rate your vision
+                        with your usual correction, if any?
+                    </legend>
 
-                    Continue →
+                    <div class="radio-options">
 
-                </button>
+                        <label class="radio-option">
+                            <input type="radio" name="visionQuality" value="Poor" required>
+                            Poor
+                        </label>
 
-            </div>
+                        <label class="radio-option">
+                            <input type="radio" name="visionQuality" value="Moderate">
+                            Moderate
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="visionQuality" value="Good">
+                            Good
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="visionQuality" value="Very good">
+                            Very good
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="visionQuality" value="Prefer not to answer">
+                            Prefer not to answer
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <fieldset class="question-group">
+
+                    <legend>
+                        Do you use glasses or contact lenses?
+                    </legend>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="radio" name="visionCorrection" value="Neither" required>
+                            Neither
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="visionCorrection" value="Glasses">
+                            Glasses
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="visionCorrection" value="Contact lenses">
+                            Contact lenses
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="visionCorrection" value="Both">
+                            Both
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="visionCorrection" value="Prefer not to answer">
+                            Prefer not to answer
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <fieldset class="question-group">
+
+                    <legend>
+                        Do you have any of the following
+                        visual conditions?
+                    </legend>
+
+                    <p class="question-note">
+                        Select all that apply.
+                    </p>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="eyesightConditions" value="Myopia">
+                            Myopia (nearsightedness)
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="eyesightConditions" value="Hyperopia">
+                            Hyperopia (farsightedness)
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="eyesightConditions" value="Astigmatism">
+                            Astigmatism
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="eyesightConditions" value="Color vision deficiency">
+                            Color vision deficiency
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="eyesightConditions" value="Other">
+                            Other
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="eyesightConditions" value="None">
+                            None
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="eyesightConditions" value="Unsure">
+                            Unsure
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="eyesightConditions" value="Prefer not to answer">
+                            Prefer not to answer
+                        </label>
+
+                    </div>
+
+
+                    <div id="eyesight-details-group" hidden>
+
+                        <label for="eyesight-details">
+                            Please specify (optional)
+                        </label>
+
+                        <input type="text" id="eyesight-details" name="eyesightDetails" maxlength="300"
+                            placeholder="Other visual condition">
+
+                    </div>
+
+                </fieldset>
+
+            </section>
+
+
+            <!-- CONSTELLATION FAMILIARITY -->
+
+            <section class="questionnaire-card">
+
+                <h2>Constellation Familiarity</h2>
+
+                <p class="question-note">
+                    Rate your familiarity with each category
+                    from 1 (not familiar) to 5 (extremely familiar).
+                </p>
+
+                <div id="familiarity-questions"></div>
+
+            </section>
+
+
+            <!-- PREVIOUS EXPERIENCE -->
+
+            <section class="questionnaire-card">
+
+                <h2>Previous Experience</h2>
+
+
+                <fieldset class="question-group">
+
+                    <legend>
+                        How often have you used star maps
+                        or constellation recognition tools?
+                    </legend>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="radio" name="recognitionExperience" value="Never" required>
+                            Never
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="recognitionExperience" value="Once or twice">
+                            Once or twice
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="recognitionExperience" value="Occasionally">
+                            Occasionally
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="recognitionExperience" value="Frequently">
+                            Frequently
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <fieldset class="question-group">
+
+                    <legend>
+                        How often do you engage in visual
+                        pattern or connect-the-dot activities?
+                    </legend>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="radio" name="patternExperience" value="Never" required>
+                            Never
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="patternExperience" value="Rarely">
+                            Rarely
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="patternExperience" value="Occasionally">
+                            Occasionally
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="patternExperience" value="Frequently">
+                            Frequently
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <fieldset class="question-group">
+
+                    <legend>
+                        How often have you used a VR headset?
+                    </legend>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrExperience" value="Never" required>
+                            Never
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrExperience" value="Once or twice">
+                            Once or twice
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrExperience" value="Occasionally">
+                            Occasionally
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrExperience" value="Frequently">
+                            Frequently
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+            </section>
+
+
+            <!-- VISUAL COMFORT -->
+
+            <section class="questionnaire-card">
+
+                <h2>Visual Comfort</h2>
+
+
+                <fieldset class="question-group">
+
+                    <legend>
+                        Have you experienced dizziness, nausea
+                        or discomfort while using VR or digital
+                        visual simulations?
+                    </legend>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrDiscomfort" value="Yes" required>
+                            Yes
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrDiscomfort" value="No">
+                            No
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrDiscomfort" value="No previous experience">
+                            No previous experience
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrDiscomfort" value="Unsure">
+                            Unsure
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrDiscomfort" value="Prefer not to answer">
+                            Prefer not to answer
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- Only displayed when discomfort = Yes -->
+
+                <fieldset id="vr-symptoms-group" class="question-group" hidden>
+
+                    <legend>
+                        Which symptoms have you experienced?
+                    </legend>
+
+                    <p class="question-note">
+                        Select all that apply.
+                    </p>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="vrSymptoms" value="Dizziness">
+                            Dizziness
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="vrSymptoms" value="Nausea">
+                            Nausea
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="vrSymptoms" value="Headache">
+                            Headache
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="vrSymptoms" value="Eye strain">
+                            Eye strain
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="vrSymptoms" value="Blurred vision">
+                            Blurred vision
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="vrSymptoms" value="Disorientation">
+                            Disorientation
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="checkbox" name="vrSymptoms" value="Other">
+                            Other
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- Symptom frequency -->
+
+                <fieldset id="vr-frequency-group" class="question-group" hidden>
+
+                    <legend>
+                        How often do you experience these symptoms?
+                    </legend>
+
+                    <div class="radio-options">
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrFrequency" value="Rarely">
+                            Rarely
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrFrequency" value="Sometimes">
+                            Sometimes
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrFrequency" value="Often">
+                            Often
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrFrequency" value="Always">
+                            Always
+                        </label>
+
+                        <label class="radio-option">
+                            <input type="radio" name="vrFrequency" value="Prefer not to answer">
+                            Prefer not to answer
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- Symptom severity -->
+
+                <div id="vr-severity-group" class="question-group" hidden>
+
+                    <label for="vr-severity">
+                        How severe are these symptoms overall?
+                    </label>
+
+                    <p class="question-note">
+                        0 = No symptoms,
+                        10 = Extremely severe symptoms.
+                    </p>
+
+                    <select id="vr-severity" name="vrSeverity">
+
+                        <option value="">
+                            Select severity
+                        </option>
+
+                        <option value="0">0 — No symptoms</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5 — Moderate</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10 — Extremely severe</option>
+                        <option value="NA">
+                            Prefer not to answer
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="question-group">
+
+                    <label for="participation-concerns">
+                        Do you have any concerns about
+                        participating? (Optional)
+                    </label>
+
+                    <textarea id="participation-concerns" name="participationConcerns" rows="3" maxlength="1000"
+                        placeholder="Enter any relevant concerns..."></textarea>
+
+                </div>
+
+            </section>
+
+
+            <!-- PARTICIPATION AGREEMENT -->
+
+            <section class="questionnaire-card">
+
+                <h2>Participation Agreement</h2>
+
+                <label class="consent-option">
+
+                    <input type="checkbox" id="consent" name="consent" required>
+
+                    <span>
+                        I have read and understood the experiment
+                        information and voluntarily agree to
+                        participate.
+                    </span>
+
+                </label>
+
+            </section>
+
+
+            <p id="questionnaire-error" class="error-message" role="alert"></p>
+
+
+            <button type="submit" id="submit-questionnaire" class="primary-button submit-button">
+
+                Complete Registration
+
+            </button>
 
         </form>
+
+
+        <!-- REGISTRATION COMPLETION -->
+
+        <section id="registration-complete" class="questionnaire-card completion-card" hidden>
+
+            <p class="eyebrow">
+                REGISTRATION COMPLETE
+            </p>
+
+            <h2>Thank you for your participation.</h2>
+
+            <p>Your participant ID is:</p>
+
+            <strong id="completed-participant-id"></strong>
+
+            <p>
+                Please use the same participant ID
+                for both experimental sessions.
+            </p>
+
+            <a href="login.html" class="primary-button">
+                Continue to Participant Access
+            </a>
+
+            <a href="index.html" class="back-link">
+                Return to Homepage
+            </a>
+
+        </section>
 
     </main>
 
 
     <footer class="footer">
 
-        <p>Group B · Visual Information Engineering</p>
+        <p>Group B — Visual Information Engineering</p>
 
-        <p>Ritsumeikan University · ISSE</p>
+        <p>Ritsumeikan University</p>
 
     </footer>
 
