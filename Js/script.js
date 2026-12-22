@@ -1,718 +1,322 @@
+"use strict";
 
-const condition = document.body.dataset.condition;
+/* ==========================================
+   GROUP B — CONSTELLATION EXPERIMENT
+   COUNTERBALANCED TWO-DAY PROCEDURE
 
+   WR → NR
+   NR → WR
 
-/* Sections */
-
-const setupSection =
-    document.getElementById("setup-section");
-
-const instructionsSection =
-    document.getElementById("instructions-section");
-
-const drawingSection =
-    document.getElementById("drawing-section");
-
-const breakSection =
-    document.getElementById("break-section");
-
-const completionSection =
-    document.getElementById("completion-section");
+   24-hour recommended interval
+   No countdown access restriction
+========================================== */
 
 
-/* Registration */
+/* ==========================================
+   1. ELEMENTS AND STORAGE
+========================================== */
 
-const participantForm =
-    document.getElementById("participant-form");
+const el = id => document.getElementById(id);
 
-const participantInput =
-    document.getElementById("participant-id");
+const answerInput = el("constellation-answer");
+const breakSection = el("break-section");
 
-const datasetInput =
-    document.getElementById("dataset");
+const sessionKey = "activeParticipant";
+const resultsKey = "groupBResults";
+const registrationsKey = "groupBRegistrations";
 
-const setupError =
-    document.getElementById("setup-error");
+const now = () => new Date().toISOString();
 
+const round = n => Number(n.toFixed(2));
 
-/* Experiment controls */
+const read = key =>
+    JSON.parse(localStorage.getItem(key) || "[]");
 
-const beginButton =
-    document.getElementById("begin-test");
-
-const delayedButton =
-    document.getElementById("begin-delayed-test");
-
-const undoButton =
-    document.getElementById("undo-button");
-
-const clearButton =
-    document.getElementById("clear-button");
-
-const nextButton =
-    document.getElementById("next-button");
-
-const answerInput =
-    document.getElementById("constellation-answer");
+const active = () =>
+    JSON.parse(sessionStorage.getItem(sessionKey) || "null");
 
 
-/* Progress */
+/* ==========================================
+   2. EXPERIMENT VARIABLES
+========================================== */
 
-const phaseLabel =
-    document.getElementById("test-phase");
+let user;
+let record;
+let fields;
+let phase;
+let screen;
 
-const datasetLabel =
-    document.getElementById("current-dataset");
+let experimentReady = false;
 
-const progressText =
-    document.getElementById("progress-text");
-
-const progressBar =
-    document.getElementById("progress-bar");
-
-const referenceLegend =
-    document.getElementById("reference-legend-item");
+let started = null;
+let clock = null;
 
 
-/* Experiment variables */
+/* ==========================================
+   3. GENERAL UTILITIES
+========================================== */
 
-let participantID = "";
-let experimentID = "";
-let selectedSet = "";
+function check(ok, message) {
 
-let constellations = [];
+    if (!ok) {
 
-let currentIndex = 0;
+        throw new Error(message);
 
-let familiarityRating = null;
+    }
 
-let phase = "immediate";
-
-let immediateResults = [];
-let delayedResults = [];
-
-let taskStartTime = 0;
-
-let breakStartedAt = 0;
-let delayedStartedAt = 0;
+}
 
 
-/* Display one section */
+function show(name) {
 
-function showSection(section) {
+    screen = name;
 
-    [
+    for (const id of [
 
-        setupSection,
-        instructionsSection,
-        drawingSection,
-        breakSection,
-        completionSection
+        "setup",
+        "instructions",
+        "drawing",
+        "review",
+        "break",
+        "completion"
 
-    ].forEach(item => {
+    ]) {
 
-        item.hidden = true;
+        el(id + "-section").hidden = id !== name;
 
-    });
-
-    section.hidden = false;
+    }
 
     window.scrollTo(0, 0);
 
 }
 
 
-/* Load constellation dataset */
+function fail(error) {
 
-async function loadDataset() {
+    console.error(error);
 
-    const response = await fetch(
+    experimentReady = false;
 
-        `./Data/set${selectedSet}.json`
+    started = null;
 
-    );
+    clearInterval(clock);
 
-    if (!response.ok) {
+    show("setup");
 
-        throw new Error(
-            "Dataset could not be loaded."
-        );
+    el("setup-status").textContent =
+        "Experiment paused";
 
-    }
+    el("setup-error").textContent =
 
-    const data = await response.json();
+        error.message +
 
-    constellations = Array.isArray(data)
-        ? data
-        : data.constellations;
-
-
-    if (
-
-        !Array.isArray(constellations) ||
-        constellations.length !== 6
-
-    ) {
-
-        throw new Error(
-            "The dataset must contain six constellations."
-        );
-
-    }
-
-
-    const validData = constellations.every(
-
-        constellation =>
-
-            Array.isArray(constellation.stars) &&
-            Array.isArray(constellation.westernLines) &&
-            Array.isArray(constellation.chineseLines) &&
-            constellation.westernName &&
-            constellation.chineseName
-
-    );
-
-    if (!validData) {
-
-        throw new Error(
-            "Invalid constellation data."
-        );
-
-    }
+        " Contact the researcher before continuing.";
 
 }
 
 
-/* Reset experiment variables */
+function guard(fn) {
 
-function resetExperiment() {
+    return event => {
 
-    currentIndex = 0;
+        if (!experimentReady) {
 
-    phase = "immediate";
-
-    immediateResults = [];
-
-    delayedResults = [];
-
-    taskStartTime = 0;
-
-    breakStartedAt = 0;
-
-    delayedStartedAt = 0;
-
-}
-
-
-/* Participant registration */
-
-participantForm.addEventListener(
-    "submit",
-    async event => {
-
-        event.preventDefault();
-
-        setupError.textContent = "";
-
-        participantID = participantInput.value
-            .trim()
-            .toUpperCase();
-
-        selectedSet = datasetInput.value;
-
-
-        if (!/^P[0-9]{3}$/.test(participantID)) {
-
-            setupError.textContent =
-                "Enter your assigned ID, e.g. P001.";
+            event?.preventDefault?.();
 
             return;
 
         }
-
-
-        if (!["6A", "6B"].includes(selectedSet)) {
-
-            setupError.textContent =
-                "Please select your assigned dataset.";
-
-            return;
-
-        }
-
-
-        const submitButton =
-            participantForm.querySelector(
-                'button[type="submit"]'
-            );
-
-        if (submitButton) {
-
-            submitButton.disabled = true;
-
-        }
-
 
         try {
 
-            await loadDataset();
-
-            experimentID =
-                participantID + "-" + Date.now();
-
-            resetExperiment();
-
-            familiarityRating = null;
-
-
-            /* Save active participant */
-
-            sessionStorage.setItem(
-
-                "activeParticipant",
-
-                JSON.stringify({
-
-                    participantID: participantID,
-
-                    condition: condition,
-
-                    dataset: selectedSet,
-
-                    experimentID: experimentID,
-
-                    familiarityRating: null,
-
-                    questionnaireCompleted: false
-
-                })
-
-            );
-
-
-            /* Open initial questionnaire */
-
-            window.location.href =
-                "questionnaire.html";
-
+            fn(event);
 
         } catch (error) {
 
-            setupError.textContent =
-                "Error: " + error.message;
+            event?.preventDefault?.();
 
-        } finally {
-
-            if (submitButton) {
-
-                submitButton.disabled = false;
-
-            }
+            fail(error);
 
         }
 
-    }
-
-);
-
-
-/* Resume after initial questionnaire */
-
-async function resumeAfterQuestionnaire() {
-
-    const parameters = new URLSearchParams(
-        window.location.search
-    );
-
-    if (
-
-        parameters.get("resume") !== "questionnaire"
-
-    ) {
-
-        return;
-
-    }
-
-
-    const submitButton =
-        participantForm.querySelector(
-            'button[type="submit"]'
-        );
-
-    if (submitButton) {
-
-        submitButton.disabled = true;
-
-    }
-
-
-    try {
-
-        const savedParticipant = JSON.parse(
-
-            sessionStorage.getItem(
-                "activeParticipant"
-            )
-
-        );
-
-
-        /* Validate participant information */
-
-        if (
-
-            !savedParticipant ||
-
-            !savedParticipant.questionnaireCompleted ||
-
-            savedParticipant.condition !== condition ||
-
-            !["6A", "6B"].includes(
-                savedParticipant.dataset
-            ) ||
-
-            !/^P[0-9]{3}$/.test(
-                savedParticipant.participantID
-            ) ||
-
-            !savedParticipant.experimentID ||
-
-            !Number.isInteger(
-                savedParticipant.familiarityRating
-            ) ||
-
-            savedParticipant.familiarityRating < 1 ||
-
-            savedParticipant.familiarityRating > 10
-
-        ) {
-
-            throw new Error(
-                "Invalid participant information."
-            );
-
-        }
-
-
-        /* Restore participant information */
-
-        participantID =
-            savedParticipant.participantID;
-
-        selectedSet =
-            savedParticipant.dataset;
-
-        experimentID =
-            savedParticipant.experimentID;
-
-        familiarityRating =
-            savedParticipant.familiarityRating;
-
-
-        participantInput.value = participantID;
-
-        datasetInput.value = selectedSet;
-
-
-        /* Reload constellation dataset */
-
-        await loadDataset();
-
-        resetExperiment();
-
-
-        /* Remove resume parameter */
-
-        window.history.replaceState(
-
-            null,
-
-            "",
-
-            window.location.pathname
-
-        );
-
-
-        /* Continue to experiment instructions */
-
-        showSection(instructionsSection);
-
-
-    } catch (error) {
-
-        console.error(error);
-
-        showSection(setupSection);
-
-        setupError.textContent =
-            "Unable to resume: " + error.message;
-
-    } finally {
-
-        if (submitButton) {
-
-            submitButton.disabled = false;
-
-        }
-
-    }
+    };
 
 }
 
 
-/* Begin immediate test */
+/* ==========================================
+   4. PARTICIPANT VALIDATION
+========================================== */
 
-beginButton.addEventListener("click", () => {
+function matches(p) {
 
-    phase = "immediate";
+    return p && [
 
-    currentIndex = 0;
+        "participantID",
+        "experimentID",
+        "condition",
+        "dataset"
 
-    showSection(drawingSection);
-
-    displayConstellation();
-
-});
-
-
-/* Display current constellation */
-
-function displayConstellation() {
-
-    const constellation =
-        constellations[currentIndex];
-
-
-    document.getElementById(
-        "western-constellation-name"
-    ).textContent = constellation.westernName;
-
-
-    /* Western reference only during WR immediate test */
-
-    const showReference =
-
-        condition === "WR" &&
-        phase === "immediate";
-
-
-    phaseLabel.textContent =
-
-        phase === "immediate"
-
-            ? "Immediate Test"
-
-            : "Delayed Test";
-
-
-    datasetLabel.textContent =
-        "Set " + selectedSet;
-
-
-    progressText.textContent =
-        `${currentIndex + 1} / ${constellations.length}`;
-
-
-    progressBar.style.width =
-
-        `${(currentIndex + 1) /
-        constellations.length * 100}%`;
-
-
-    referenceLegend.hidden = !showReference;
-
-
-    answerInput.value = "";
-
-
-    nextButton.textContent =
-
-        currentIndex === constellations.length - 1
-
-            ? "Finish Test →"
-
-            : "Next Constellation →";
-
-
-    loadDrawing(
-        constellation,
-        showReference
-    );
-
-
-    taskStartTime = performance.now();
+    ].every(k => p[k] === user[k]);
 
 }
 
 
-/* Undo drawing */
+function registration() {
 
-undoButton.addEventListener("click", () => {
+    const rows = read(registrationsKey).filter(
 
-    undoConnection();
-
-});
-
-
-/* Clear drawing */
-
-clearButton.addEventListener("click", () => {
-
-    clearConnections();
-
-});
-
-
-/* Submit current constellation */
-
-nextButton.addEventListener("click", () => {
-
-    const constellation =
-        constellations[currentIndex];
-
-    const connections =
-        getUserConnections();
-
-    const nameAnswer =
-        answerInput.value.trim();
-
-
-    const result = calculateScore(
-
-        connections,
-
-        constellation,
-
-        nameAnswer
+        p => p.participantID === user.participantID
 
     );
 
+    check(
 
-    result.phase = phase;
+        rows.length === 1 &&
 
-    result.taskNumber = currentIndex + 1;
+        matches(rows[0]) &&
 
+        rows[0].allocationStatus === "assigned" &&
 
-    result.timeSeconds = Number(
+        rows[0].questionnaireCompleted &&
 
-        ((performance.now() - taskStartTime) / 1000)
+        matches(active()),
 
-            .toFixed(2)
+        "Registration or login changed."
 
     );
 
+    return rows[0];
 
-    if (phase === "immediate") {
+}
 
-        immediateResults.push(result);
+
+function stored(rows) {
+
+    const found = rows.filter(
+
+        r =>
+
+            r.experimentID === user.experimentID ||
+
+            r.participantID === user.participantID
+
+    );
+
+    check(
+
+        found.length <= 1 &&
+
+        (!found.length || matches(found[0])),
+
+        "Duplicate or conflicting participant record."
+
+    );
+
+    return found[0];
+
+}
+
+
+/* ==========================================
+   5. PERSISTENT DATA STORAGE
+========================================== */
+
+function save() {
+
+    registration();
+
+    const rows = read(resultsKey);
+
+    const old = stored(rows);
+
+    check(
+
+        old
+
+            ? old.revision === record.revision &&
+            !old.completed
+
+            : record.revision === 0,
+
+        "Record changed or was deleted in another tab."
+
+    );
+
+    const next = {
+
+        ...record,
+
+        revision: record.revision + 1,
+
+        savedAt: now()
+
+    };
+
+    if (old) {
+
+        rows[rows.indexOf(old)] = next;
 
     } else {
 
-        delayedResults.push(result);
+        rows.push(next);
 
     }
 
+    localStorage.setItem(
 
-    currentIndex++;
+        resultsKey,
 
+        JSON.stringify(rows)
 
-    if (currentIndex < constellations.length) {
+    );
 
-        displayConstellation();
-
-        return;
-
-    }
-
-
-    if (phase === "immediate") {
-
-        breakStartedAt = Date.now();
-
-        saveResults(false);
-
-        showSection(breakSection);
-
-    } else {
-
-        finishExperiment();
-
-    }
-
-});
-
-
-/* Begin delayed test */
-
-delayedButton.addEventListener("click", () => {
-
-    delayedStartedAt = Date.now();
-
-    phase = "delayed";
-
-    currentIndex = 0;
-
-    showSection(drawingSection);
-
-    displayConstellation();
-
-});
-
-
-/* Finish experiment */
-
-function finishExperiment() {
-
-    const immediateScore =
-        averageScore(immediateResults);
-
-    const delayedScore =
-        averageScore(delayedResults);
-
-
-    document.getElementById(
-        "immediate-score"
-    ).textContent = immediateScore + "%";
-
-
-    document.getElementById(
-        "delayed-score"
-    ).textContent = delayedScore + "%";
-
-
-    saveResults(true);
-
-    showSection(completionSection);
+    record = next;
 
 }
 
 
-/* Save participant results */
+/* ==========================================
+   6. CREATE NEW EXPERIMENT RECORD
+========================================== */
 
-function saveResults(completed) {
+function newRecord(p) {
 
-    const resultData = {
+    const r = {
 
-        experimentID: experimentID,
+        recordVersion: 3,
 
-        participantID: participantID,
+        revision: 0,
 
-        condition: condition,
-
-        dataset: selectedSet,
+        createdAt: now(),
 
 
-        /* Initial questionnaire */
+        /* Participant information */
 
-        familiarityRating: familiarityRating,
+        participantID: p.participantID,
 
-        questionnaireCompleted:
-            Number.isInteger(familiarityRating) &&
-            familiarityRating >= 1 &&
-            familiarityRating <= 10,
+        experimentID: p.experimentID,
+
+        condition: p.condition,
+
+        dataset: p.dataset,
+
+
+        /* Questionnaire information */
+
+        generalFamiliarity:
+            p.generalFamiliarity,
+
+        westernFamiliarity:
+            p.westernFamiliarity,
+
+        chineseFamiliarity:
+            p.chineseFamiliarity,
+
+        questionnaireCompleted: true,
+
+        questionnaireCompletedAt:
+            p.questionnaireCompletedAt,
 
 
         /* Constellation systems */
@@ -722,118 +326,1439 @@ function saveResults(completed) {
         targetSystem: "Chinese",
 
 
-        /* Drawing results */
+        /* Session timestamps */
 
-        immediateResults: immediateResults,
+        day1StartedAt: null,
 
-        delayedResults: delayedResults,
+        day1CompletedAt: null,
 
-        immediateScore:
-            averageScore(immediateResults),
+        delayedStartedAt: null,
 
-        delayedScore:
-            averageScore(delayedResults),
-
-        immediateNameScore:
-            averageNameScore(immediateResults),
-
-        delayedNameScore:
-            averageNameScore(delayedResults),
+        day2CompletedAt: null,
 
 
-        /* Break duration */
+        /* Retention measurements */
 
-        breakDurationSeconds:
+        breakDurationSeconds: null,
 
-            delayedStartedAt && breakStartedAt
+        retentionIntervalSeconds: null,
 
-                ? (delayedStartedAt - breakStartedAt) / 1000
-
-                : null,
+        retentionIntervalHours: null,
 
 
-        /* Completion status */
+        /* Completion information */
 
-        completed: completed,
+        completed: false,
 
-        surveyCompleted: false,
-
-        savedAt: new Date().toISOString()
+        surveyCompleted: false
 
     };
 
 
-    try {
+    /* Independent records for both sessions */
 
-        const savedResults = JSON.parse(
+    for (const key of ["immediate", "delayed"]) {
 
-            localStorage.getItem(
-                "groupBResults"
-            ) || "[]"
+        r[key + "Tasks"] = fields.map(
+
+            (f, i) => ({
+
+                constellationID: f.id,
+
+                taskNumber: i + 1,
+
+                connections: [],
+
+                nameAnswer: "",
+
+                timeSeconds: 0,
+
+                visitCount: 0,
+
+                revisitCount: 0,
+
+                visited: false,
+
+                reviewed: false,
+
+                firstVisitedAt: null,
+
+                lastVisitedAt: null,
+
+                lastSavedAt: null
+
+            })
 
         );
 
+        r[key + "Results"] = [];
 
-        const existingIndex =
-            savedResults.findIndex(
+        r[key + "Screen"] = "instructions";
 
-                result =>
-                    result.experimentID === experimentID
+        r[key + "CurrentIndex"] = 0;
 
-            );
+        for (const suffix of [
 
+            "Score",
 
-        if (existingIndex !== -1) {
+            "NameScore",
 
-            savedResults[existingIndex] = resultData;
+            "TotalTimeSeconds"
 
-        } else {
+        ]) {
 
-            savedResults.push(resultData);
+            r[key + suffix] = null;
 
         }
 
+    }
 
-        localStorage.setItem(
+    return r;
 
-            "groupBResults",
+}
 
-            JSON.stringify(savedResults)
+
+/* ==========================================
+   7. COUNTERBALANCED CONDITION LOGIC
+
+   DAY 1:
+   WR = Reference visible
+   NR = Reference hidden
+
+   DAY 2:
+   WR = Reference hidden
+   NR = Reference visible
+========================================== */
+
+const firstDay = () =>
+
+    phase === "immediate";
+
+
+const withReference = () =>
+
+    firstDay()
+
+        ? user.condition === "WR"
+
+        : user.condition === "NR";
+
+
+const tasks = () =>
+
+    record[phase + "Tasks"];
+
+
+const index = () =>
+
+    record[phase + "CurrentIndex"];
+
+
+/* ==========================================
+   8. EXPERIMENT INSTRUCTIONS
+========================================== */
+
+function instructions() {
+
+    el("instruction-phase").textContent =
+
+        firstDay()
+
+            ? "DAY 1 — IMMEDIATE TEST"
+
+            : "DAY 2 — DELAYED TEST";
+
+
+    /* Show reference instructions only when
+       references are actually displayed. */
+
+    el("reference-instructions").hidden =
+
+        !withReference();
+
+
+    el("instruction-description").textContent =
+
+        "You will see six star fields " +
+
+        (withReference() ? "with" : "without") +
+
+        " Western reference lines. " +
+
+        "Reconstruct the Chinese constellations you learned.";
+
+
+    el("begin-test").textContent =
+
+        firstDay()
+
+            ? "Begin Immediate Test →"
+
+            : "Begin Delayed Test →";
+
+
+    show("instructions");
+
+}
+
+
+/* ==========================================
+   9. DISPLAY CONSTELLATION
+========================================== */
+
+function draw() {
+
+    const i = index();
+
+    const f = fields[i];
+
+    const t = tasks()[i];
+
+
+    /* Constellation information */
+
+    el("western-constellation-name").textContent =
+
+        f.westernName;
+
+
+    el("test-phase").textContent =
+
+        firstDay()
+
+            ? "Immediate Test"
+
+            : "Delayed Test";
+
+
+    el("current-dataset").textContent =
+
+        "Set " + user.dataset;
+
+
+    /* Progress indicator */
+
+    el("progress-text").textContent =
+
+        (i + 1) + " / 6";
+
+
+    el("progress-bar").style.width =
+
+        (i + 1) / 6 * 100 + "%";
+
+
+    /* Correct reference legend */
+
+    el("reference-legend-item").hidden =
+
+        !withReference();
+
+
+    /* Restore previous answer */
+
+    answerInput.value = t.nameAnswer;
+
+
+    /* Load the correct drawing condition */
+
+    loadDrawing(
+
+        f,
+
+        withReference(),
+
+        t.connections
+
+    );
+
+
+    /* Navigation controls */
+
+    el("previous-button").disabled =
+
+        i === 0;
+
+
+    el("next-button").textContent =
+
+        i === 5
+
+            ? "Review & Submit →"
+
+            : "Next Constellation →";
+
+
+    show("drawing");
+
+
+    /* Start active task timer */
+
+    started = document.hidden
+
+        ? null
+
+        : performance.now();
+
+}
+
+
+/* ==========================================
+   10. RECORD TASK VISIT
+========================================== */
+
+function visit(i) {
+
+    const t = tasks()[i];
+
+    t.visited = true;
+
+    t.visitCount++;
+
+    t.revisitCount = t.visitCount - 1;
+
+    t.firstVisitedAt ||= now();
+
+    t.lastVisitedAt = now();
+
+
+    record[phase + "CurrentIndex"] = i;
+
+    record[phase + "Screen"] = "drawing";
+
+
+    save();
+
+    draw();
+
+}
+
+
+/* ==========================================
+   11. AUTOSAVE CURRENT TASK
+========================================== */
+
+function saveCurrentTask() {
+
+    if (
+
+        !experimentReady ||
+
+        screen !== "drawing"
+
+    ) {
+
+        return;
+
+    }
+
+
+    const t = tasks()[index()];
+
+    const time = performance.now();
+
+
+    /* Accumulate active drawing time */
+
+    if (started !== null) {
+
+        t.timeSeconds +=
+
+            (time - started) / 1000;
+
+    }
+
+
+    started = document.hidden
+
+        ? null
+
+        : time;
+
+
+    /* Save drawing and name answer */
+
+    t.connections = getUserConnections();
+
+    t.nameAnswer = answerInput.value;
+
+    t.lastSavedAt = now();
+
+
+    save();
+
+
+    el("save-status").textContent =
+
+        "✓ Progress saved";
+
+
+    el("save-status").dataset.state =
+
+        "saved";
+
+}
+
+
+/* ==========================================
+   12. REVIEW SCREEN
+========================================== */
+
+function review() {
+
+    started = null;
+
+
+    el("submit-session-button").textContent =
+
+        firstDay()
+
+            ? "Submit Day 1 →"
+
+            : "Submit Day 2 →";
+
+
+    show("review");
+
+}
+
+
+/* ==========================================
+   13. DAY 1 COMPLETION
+
+   Recommended Day 2 time is exactly
+   24 hours after Day 1 submission.
+
+   The button remains available.
+========================================== */
+
+function countdown() {
+
+    show("break");
+
+
+    el("break-participant-id").textContent =
+
+        user.participantID;
+
+
+    const panel = document.createElement(
+
+        "section"
+
+    );
+
+
+    panel.className = "retention-countdown";
+
+
+    panel.innerHTML = `
+
+        <h2>Recommended Day 2 session</h2>
+
+        <div class="retention-clock" role="timer">
+
+            <strong id="remaining"></strong>
+
+        </div>
+
+        <p
+            class="retention-date"
+            id="recommended">
+        </p>
+
+        <p class="retention-note">
+
+            You may start earlier if instructed
+            by the researcher.
+
+        </p>
+
+        <button
+            type="button"
+            id="retention-session-button"
+            class="primary-button retention-button">
+
+            Begin Day 2
+
+        </button>
+
+    `;
+
+
+    el("day1-home-button").before(panel);
+
+
+    /* Exactly 24 hours after submission */
+
+    const due =
+
+        Date.parse(record.day1CompletedAt)
+
+        + 86400000;
+
+
+    panel.querySelector(
+
+        "#recommended"
+
+    ).textContent =
+
+        new Date(due).toLocaleString();
+
+
+    /* Update countdown */
+
+    function tick() {
+
+        const n = Math.max(
+
+            0,
+
+            Math.ceil(
+
+                (due - Date.now()) / 1000
+
+            )
 
         );
 
 
-        localStorage.setItem(
+        panel.querySelector(
 
-            "currentExperimentID",
+            "#remaining"
 
-            experimentID
+        ).textContent =
+
+            [
+
+                Math.floor(n / 3600),
+
+                Math.floor(n / 60) % 60,
+
+                n % 60
+
+            ]
+
+                .map(
+
+                    v => String(v).padStart(2, "0")
+
+                )
+
+                .join(" : ");
+
+
+        if (!n) {
+
+            clearInterval(clock);
+
+        }
+
+    }
+
+
+    clock = setInterval(tick, 1000);
+
+    tick();
+
+
+    /* Always allow access to Day 2 */
+
+    panel.querySelector(
+
+        "#retention-session-button"
+
+    ).addEventListener("click", () => {
+
+        window.location.href = "login.html";
+
+    });
+
+}
+
+
+/* ==========================================
+   14. FINAL COMPLETION
+========================================== */
+
+function finish() {
+
+    if (record.surveyCompleted) {
+
+        sessionStorage.removeItem(sessionKey);
+
+        window.location.replace("index.html");
+
+        return;
+
+    }
+
+
+    el("immediate-score").textContent =
+
+        record.immediateScore + "%";
+
+
+    el("delayed-score").textContent =
+
+        record.delayedScore + "%";
+
+
+    show("completion");
+
+}
+
+
+/* ==========================================
+   15. SESSION SUBMISSION AND SCORING
+========================================== */
+
+function submit() {
+
+    if (
+
+        screen !== "review" ||
+
+        record.completed
+
+    ) {
+
+        return;
+
+    }
+
+
+    /* Verify all six tasks */
+
+    check(
+
+        tasks().length === 6 &&
+
+        tasks().every(
+
+            t => t.visited && t.reviewed
+
+        ),
+
+        "Incomplete session."
+
+    );
+
+
+    /* Generate final scored results */
+
+    const results = tasks().map(
+
+        (t, i) => ({
+
+            ...calculateScore(
+
+                t.connections,
+
+                fields[i],
+
+                t.nameAnswer.trim()
+
+            ),
+
+
+            /* Actual experimental phase */
+
+            phase,
+
+            taskNumber: i + 1,
+
+
+            /* Actual reference visibility */
+
+            referenceShown: withReference(),
+
+
+            /* Performance measurements */
+
+            timeSeconds: round(t.timeSeconds),
+
+            visitCount: t.visitCount,
+
+            revisitCount: t.revisitCount,
+
+            firstVisitedAt: t.firstVisitedAt,
+
+            lastVisitedAt: t.lastVisitedAt
+
+        })
+
+    );
+
+
+    /* Save results independently */
+
+    record[phase + "Results"] = results;
+
+
+    record[phase + "Score"] =
+
+        averageScore(results);
+
+
+    record[phase + "NameScore"] =
+
+        averageNameScore(results);
+
+
+    record[phase + "TotalTimeSeconds"] =
+
+        round(
+
+            tasks().reduce(
+
+                (a, t) => a + t.timeSeconds,
+
+                0
+
+            )
 
         );
 
 
-    } catch (error) {
+    record[phase + "Screen"] =
 
-        console.error("Saving failed:", error);
+        "completed";
 
-        alert(
 
-            "Your results could not be saved. " +
+    /* Day 1 submission */
 
-            "Please notify the researcher."
+    if (firstDay()) {
 
-        );
+        record.day1CompletedAt = now();
+
+        save();
+
+        countdown();
+
+    }
+
+
+    /* Day 2 submission */
+
+    else {
+
+        record.day2CompletedAt = now();
+
+        record.completed = true;
+
+        save();
+
+        finish();
 
     }
 
 }
 
 
-/* Initial page */
+/* ==========================================
+   16. BUTTON EVENT HELPER
+========================================== */
 
-showSection(setupSection);
+function on(id, fn) {
+
+    el(id).addEventListener(
+
+        "click",
+
+        guard(fn)
+
+    );
+
+}
 
 
-/* Check for completed initial questionnaire */
+/* ==========================================
+   17. BEGIN TEST
+========================================== */
 
-resumeAfterQuestionnaire();
+on("begin-test", () => {
+
+    if (screen !== "instructions") {
+
+        return;
+
+    }
+
+
+    /* Beginning Day 1 */
+
+    if (firstDay()) {
+
+        record.day1StartedAt ||= now();
+
+    }
+
+
+    /* Beginning Day 2 */
+
+    else if (!record.delayedStartedAt) {
+
+        record.delayedStartedAt = now();
+
+
+        /* Measure actual retention interval */
+
+        const seconds = (
+
+            Date.parse(record.delayedStartedAt)
+
+            -
+
+            Date.parse(record.day1CompletedAt)
+
+        ) / 1000;
+
+
+        check(
+
+            seconds >= 0,
+
+            "Check the device clock."
+
+        );
+
+
+        record.breakDurationSeconds =
+
+            record.retentionIntervalSeconds =
+
+            round(seconds);
+
+
+        record.retentionIntervalHours =
+
+            round(seconds / 3600);
+
+    }
+
+
+    visit(0);
+
+});
+
+
+/* ==========================================
+   18. PREVIOUS CONSTELLATION
+========================================== */
+
+on("previous-button", () => {
+
+    if (
+
+        screen !== "drawing" ||
+
+        index() === 0
+
+    ) {
+
+        return;
+
+    }
+
+
+    saveCurrentTask();
+
+    visit(index() - 1);
+
+});
+
+
+/* ==========================================
+   19. NEXT CONSTELLATION
+========================================== */
+
+on("next-button", () => {
+
+    if (screen !== "drawing") {
+
+        return;
+
+    }
+
+
+    saveCurrentTask();
+
+
+    tasks()[index()].reviewed = true;
+
+
+    /* Continue to next constellation */
+
+    if (index() < 5) {
+
+        visit(index() + 1);
+
+    }
+
+
+    /* Final constellation */
+
+    else {
+
+        record[phase + "Screen"] =
+
+            "review";
+
+        save();
+
+        review();
+
+    }
+
+});
+
+
+/* ==========================================
+   20. REVIEW NAVIGATION
+========================================== */
+
+on("review-back-button", () => {
+
+    if (screen === "review") {
+
+        visit(5);
+
+    }
+
+});
+
+
+on("submit-session-button", submit);
+
+
+/* ==========================================
+   21. DRAWING CONTROLS
+========================================== */
+
+on("undo-button", () => {
+
+    undoConnection();
+
+});
+
+
+on("clear-button", () => {
+
+    clearConnections();
+
+});
+
+
+/* ==========================================
+   22. RETURN HOME AFTER DAY 1
+========================================== */
+
+on("day1-home-button", () => {
+
+    sessionStorage.removeItem(sessionKey);
+
+});
+
+
+/* ==========================================
+   23. CONTINUE TO FINAL SURVEY
+========================================== */
+
+on("continue-survey-button", event => {
+
+    if (!record.completed) {
+
+        return event.preventDefault();
+
+    }
+
+
+    registration();
+
+
+    sessionStorage.setItem(
+
+        sessionKey,
+
+        JSON.stringify({
+
+            ...user,
+
+            stage: "survey-pending"
+
+        })
+
+    );
+
+});
+
+
+/* ==========================================
+   24. AUTOMATIC PROGRESS SAVING
+========================================== */
+
+const autosave = guard(saveCurrentTask);
+
+
+/* Save whenever drawing changes */
+
+el("starfield").addEventListener(
+
+    "drawingchange",
+
+    autosave
+
+);
+
+
+/* Save whenever name answer changes */
+
+answerInput.addEventListener(
+
+    "input",
+
+    autosave
+
+);
+
+
+/* Periodic saving */
+
+setInterval(() => {
+
+    if (!document.hidden) {
+
+        autosave();
+
+    }
+
+}, 5000);
+
+
+/* ==========================================
+   25. BROWSER VISIBILITY AND IPAD SLEEP
+========================================== */
+
+document.addEventListener(
+
+    "visibilitychange",
+
+    () => {
+
+        if (document.hidden) {
+
+            autosave();
+
+        }
+
+        else if (screen === "drawing") {
+
+            started = performance.now();
+
+        }
+
+    }
+
+);
+
+
+/* Save when leaving the page */
+
+window.addEventListener(
+
+    "pagehide",
+
+    () => autosave()
+
+);
+
+
+/* Restore correct state when returning */
+
+window.addEventListener(
+
+    "pageshow",
+
+    e => {
+
+        if (e.persisted) {
+
+            window.location.reload();
+
+        }
+
+    }
+
+);
+
+
+/* ==========================================
+   26. MULTIPLE TAB PROTECTION
+========================================== */
+
+window.addEventListener(
+
+    "storage",
+
+    guard(e => {
+
+        if (
+
+            ![
+
+                null,
+
+                resultsKey,
+
+                registrationsKey
+
+            ].includes(e.key)
+
+        ) {
+
+            return;
+
+        }
+
+
+        registration();
+
+
+        check(
+
+            stored(read(resultsKey))?.revision ===
+
+            record.revision,
+
+            "This participant was changed elsewhere."
+
+        );
+
+    })
+
+);
+
+
+/* ==========================================
+   27. INITIALIZE EXPERIMENT
+========================================== */
+
+async function initializeExperiment() {
+
+    try {
+
+        show("setup");
+
+
+        /* Retrieve participant session */
+
+        user = active();
+
+
+        /* Validate participant allocation */
+
+        check(
+
+            user?.experimentID &&
+
+            /^P[0-9]{3}$/.test(
+                user.participantID
+            ) &&
+
+            ["WR", "NR"].includes(
+                user.condition
+            ) &&
+
+            user.condition ===
+            document.body.dataset.condition &&
+
+            ["6A", "6B"].includes(
+                user.dataset
+            ),
+
+            "Please log in again."
+
+        );
+
+
+        const p = registration();
+
+
+        /* Load original constellation dataset */
+
+        const response = await fetch(
+
+            "./Data/set" + user.dataset + ".json"
+
+        );
+
+
+        check(
+
+            response.ok,
+
+            "Could not load star fields."
+
+        );
+
+
+        const data = await response.json();
+
+
+        fields = Array.isArray(data)
+
+            ? data
+
+            : data.constellations;
+
+
+        /* Validate constellation data */
+
+        check(
+
+            fields?.length === 6 &&
+
+            new Set(
+
+                fields.map(
+
+                    f => String(f.id)
+
+                )
+
+            ).size === 6 &&
+
+            fields.every(
+
+                f =>
+
+                    f.id != null &&
+
+                    f.westernName &&
+
+                    f.chineseName &&
+
+                    [
+
+                        f.stars,
+
+                        f.westernLines,
+
+                        f.chineseLines
+
+                    ].every(
+
+                        a =>
+
+                            Array.isArray(a) &&
+
+                            a.length
+
+                    )
+
+            ),
+
+            "Invalid star data."
+
+        );
+
+
+        /* Retrieve previous experiment */
+
+        record = stored(
+
+            read(resultsKey)
+
+        );
+
+
+        /* Create new record if necessary */
+
+        if (!record) {
+
+            record = newRecord(p);
+
+            save();
+
+        }
+
+
+        /* Validate saved record */
+
+        check(
+
+            record.recordVersion === 3 &&
+
+            Number.isInteger(record.revision),
+
+            "Incompatible saved record."
+
+        );
+
+
+        /* Validate both task collections */
+
+        for (const key of [
+
+            "immediate",
+
+            "delayed"
+
+        ]) {
+
+            const list = record[key + "Tasks"];
+
+
+            check(
+
+                list?.length === 6 &&
+
+                list.every(
+
+                    (t, i) =>
+
+                        t.constellationID ===
+
+                        fields[i].id &&
+
+                        Array.isArray(
+
+                            t.connections
+
+                        ) &&
+
+                        typeof t.nameAnswer ===
+
+                        "string" &&
+
+                        Number.isFinite(
+
+                            t.timeSeconds
+
+                        )
+
+                ),
+
+                "Saved tasks do not match the dataset."
+
+            );
+
+        }
+
+
+        /* ==================================
+           DETERMINE CURRENT SESSION
+        ================================== */
+
+        phase = record.day1CompletedAt
+
+            ? "delayed"
+
+            : "immediate";
+
+
+        /* Confirm successful Day 1 submission */
+
+        if (!firstDay()) {
+
+            check(
+
+                record.immediateResults.length === 6 &&
+
+                Number.isFinite(
+
+                    Date.parse(
+
+                        record.day1CompletedAt
+
+                    )
+
+                ),
+
+                "Invalid Day 1 results."
+
+            );
+
+        }
+
+
+        experimentReady = true;
+
+
+        /* Both sessions finished */
+
+        if (record.completed) {
+
+            return finish();
+
+        }
+
+
+        /* Validate saved navigation position */
+
+        check(
+
+            !record.day2CompletedAt &&
+
+            Number.isInteger(index()) &&
+
+            tasks()[index()],
+
+            "Invalid session progress."
+
+        );
+
+
+        /* ==================================
+           RESTORE PREVIOUS SESSION SCREEN
+        ================================== */
+
+        switch (record[phase + "Screen"]) {
+
+            case "instructions":
+
+                instructions();
+
+                break;
+
+
+            case "drawing":
+
+                draw();
+
+                break;
+
+
+            case "review":
+
+                review();
+
+                break;
+
+
+            default:
+
+                throw new Error(
+
+                    "Unknown saved screen."
+
+                );
+
+        }
+
+    } catch (error) {
+
+        fail(error);
+
+    }
+
+}
+
+
+/* ==========================================
+   28. START APPLICATION
+========================================== */
+
+initializeExperiment();
